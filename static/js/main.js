@@ -27,7 +27,11 @@
 
   // Header border on scroll
   var header = document.querySelector(".site-header");
-  var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+  var toTop = document.querySelector(".to-top");
+  var onScroll = function () {
+    header.classList.toggle("scrolled", window.scrollY > 8);
+    if (toTop) toTop.classList.toggle("show", window.scrollY > 700);
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 

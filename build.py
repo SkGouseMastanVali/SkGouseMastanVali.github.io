@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content" / "profile.yaml"
@@ -138,6 +138,14 @@ def build() -> Path:
         return stem if stem.startswith("glyph:") else f"logos/tech/{stem}.svg"
 
     env.globals["tech_icon"] = tech_icon
+
+    # Bold the measurable results inside a sentence (40+, 30%, ~500 GB, 140–180 million, 99.9%).
+    metric_re = re.compile(r"(~?\d[\d,.]*(?:\s?[–-]\s?\d[\d,.]*)?(?:\s?(?:%|\+|GB|TB|million|billion)))")
+
+    def metrics(text: str) -> Markup:
+        return Markup(metric_re.sub(r'<strong class="num">\1</strong>', str(escape(text))))
+
+    env.filters["metrics"] = metrics
     html = env.get_template("index.html.j2").render(
         **data,
         json_ld=json_ld(data),

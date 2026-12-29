@@ -58,20 +58,32 @@ summary:
       hold a Master's degree in Computing and Data Science, with research
       published by IEEE.
   # Headline figures. Keep them verifiable. `note` is an optional second line.
-  highlights:          # shown two per row
+  highlights:          # impact cards; `feature` = the headline card, cards with
+                       # the same `group` are shown together in one card
     - value: "70+"
       label: "data pipelines built & modernized"
       note: "Including 40+ Hadoop pipelines rebuilt in the cloud"
-    - value: "30%"
-      label: "faster PySpark ETL execution"
+      icon: flow
+      feature: true
     - value: "140–180M"
       label: "rows per day from one migrated pipeline"
+      icon: database
+      group: pipeline
     - value: "500 GB"
       label: "daily input processed by that same pipeline"
+      icon: database
+      group: pipeline
     - value: "99.9%"
       label: "data accuracy across warehouse layers"
+      icon: shield
+    - value: "30%"
+      label: "faster PySpark ETL execution"
+      icon: bolt
     - value: "40%"
       label: "reduction in manual work through automation"
+      icon: trend
+  highlight_groups:
+    pipeline: { title: "One migrated pipeline, every day", icon: cluster }
 
 # ---------------------------------------------------------------------
 # EXPERIENCE — newest first. `type` (Employer / Contract) is for your own
@@ -207,15 +219,19 @@ skills:
     icon: orchestrate
     items: ["Apache Airflow", "Cloud Composer", "Google Cloud Workflows", "AWS Step Functions", "Azure Data Factory", "Oozie", "Backfills & SLAs"]
   - category: "Infrastructure & CI/CD"
+    tier: supporting
     icon: infra
     items: ["Terraform", "GitHub Actions", "Cloud Build", "Docker", "Kubernetes", "Git", "Bazel", "Datadog", "Pytest", "Observability & alerting"]
   - category: "Backend Services & APIs"
+    tier: supporting
     icon: api
     items: ["FastAPI", "Pydantic", "REST APIs", "asyncio / aiohttp", "Microservices", "Cloud Run"]
   - category: "Analytics & AI Integration"
+    tier: supporting
     icon: ai
     items: ["Power BI", "Tableau", "Plotly", "GA4", "Regression / forecasting", "Machine learning & NLP", "Gemini (Vertex AI)", "LLM agents & tool calling", "MCP (Model Context Protocol)"]
   - category: "Engineering Practices"
+    tier: supporting
     icon: grid
     wide: true          # full-width card
     items: ["Agile / Scrum", "Jira", "Linear", "Confluence", "Git & GitHub", "Code review", "CI/CD", "Unit & fixture testing", "Design docs & architecture", "On-call & incident response", "Runbooks & handover docs"]

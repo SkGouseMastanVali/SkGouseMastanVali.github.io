@@ -12,13 +12,13 @@
 {%- macro points_list(points, keep=3) -%}
 {%- if points %}
 <ul class="tl-points">
-  {%- for pt in points[:keep] %}<li>{{ pt }}</li>{% endfor %}
+  {%- for pt in points[:keep] %}<li>{{ pt|metrics }}</li>{% endfor %}
 </ul>
 {%- if points|length > keep %}
 <details class="more">
   <summary><span class="more-open">Show {{ points|length - keep }} more</span><span class="more-close">Show less</span></summary>
   <ul class="tl-points">
-    {%- for pt in points[keep:] %}<li>{{ pt }}</li>{% endfor %}
+    {%- for pt in points[keep:] %}<li>{{ pt|metrics }}</li>{% endfor %}
   </ul>
 </details>
 {%- endif %}
@@ -119,21 +119,23 @@
     <p class="hero-role-line"><span class="hero-role" aria-hidden="true">{{ p.title }}</span><span class="hero-loc">{{ icon('pin') }}{{ p.location }}</span></p>
     <p class="hero-tagline">{{ p.tagline }}</p>
     <p class="hero-intro">{{ p.intro }}</p>
-    <ul class="chips hero-chips" aria-label="Core expertise">
+    <ul class="capabilities" aria-label="Core expertise">
       {%- for e in p.expertise %}<li>{{ e }}</li>{% endfor %}
     </ul>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
-      <a class="btn btn-ghost" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download</a>
-      <a class="btn btn-ghost" href="{{ p.linkedin }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('linkedin') }}" alt="" width="18" height="18"></span>LinkedIn</a>
-      <a class="btn btn-ghost" href="{{ p.github }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('github') }}" alt="" width="18" height="18"></span>GitHub</a>
+      <a class="btn btn-secondary" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download PDF</a>
+      <span class="hero-social">
+        <a class="text-link" href="{{ p.linkedin }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('linkedin') }}" alt="" width="16" height="16"></span><span>LinkedIn</span></a>
+        <a class="text-link" href="{{ p.github }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('github') }}" alt="" width="16" height="16"></span><span>GitHub</span></a>
+      </span>
     </div>
   </div>
 </section>
 
 <section class="stack-band" aria-label="Tools I build with">
   <div class="container stack-inner">
-    <p class="stack-label">Tools I build with</p>
+    <p class="label stack-label">Tools I build with</p>
     <ul class="stack-logos">
       {%- for n in hero_stack %}
       <li title="{{ n }}"><span class="logo-tile">{{ media(tech_icon(n), 28) }}</span><span class="stack-name">{{ n }}</span></li>
@@ -149,16 +151,35 @@
       <p class="kicker">01 · Professional summary</p>
       <h2 id="summary-title">Reliable data platforms, end to end</h2>
     </header>
-    <div class="summary-grid">
-      <div class="summary-text reveal">
-        {%- for para in summary.paragraphs %}<p>{{ para }}</p>{% endfor %}
-      </div>
-      <dl class="stats reveal">
-        {%- for h in summary.highlights %}
-        <div class="stat"><dt>{{ h.label }}{% if h.get('note') %}<span class="stat-note">{{ h.note }}</span>{% endif %}</dt><dd>{{ h.value }}</dd></div>
-        {%- endfor %}
-      </dl>
+    <div class="summary-text reveal">
+      {%- for para in summary.paragraphs %}<p>{{ para }}</p>{% endfor %}
     </div>
+    <h3 class="sr-only">Impact in numbers</h3>
+    <ul class="impact reveal" aria-label="Impact in numbers">
+      {%- set groups = summary.get('highlight_groups', {}) %}
+      {%- set seen = namespace(g=[]) %}
+      {%- for h in summary.highlights %}
+      {%- if h.get('group') %}
+      {%- if h.group not in seen.g %}{% set seen.g = seen.g + [h.group] %}{% set gm = groups[h.group] %}
+      <li class="kpi kpi-group">
+        <p class="kpi-group-title label"><span class="kpi-icon" aria-hidden="true">{{ icon(gm.icon) }}</span>{{ gm.title }}</p>
+        <div class="kpi-pair">
+          {%- for g in summary.highlights if g.get('group') == h.group %}
+          <div><p class="kpi-value">{{ g.value }}</p><p class="kpi-label">{{ g.label }}</p></div>
+          {%- endfor %}
+        </div>
+      </li>
+      {%- endif %}
+      {%- else %}
+      <li class="kpi{% if h.get('feature') %} kpi-feature{% endif %}">
+        {%- if h.get('icon') %}<span class="kpi-icon" aria-hidden="true">{{ icon(h.icon) }}</span>{% endif %}
+        <p class="kpi-value">{{ h.value }}</p>
+        <p class="kpi-label">{{ h.label }}</p>
+        {%- if h.get('note') %}<p class="kpi-note">{{ h.note|metrics }}</p>{% endif %}
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
@@ -174,34 +195,27 @@
       <li class="tl-item reveal">
         <div class="tl-marker" aria-hidden="true"></div>
         <article class="tl-card">
+          {%- set roles = job.get('roles') or [{'role': job.role, 'start': job.start, 'end': job.end, 'summary': job.get('summary'), 'points': job.get('points')}] %}
           <header class="tl-head">
             {{ org_logo(job.get('logo'), job.company, 'org-logo org-logo-dark' if job.get('logo_dark') else 'org-logo') }}
             <div class="tl-head-text">
-              {%- if job.get('roles') %}
               <h3 class="tl-company">{{ job.company }}</h3>
-              {%- else %}
-              <h3>{{ job.role }}</h3>
-              <p class="tl-org">{{ job.company }}</p>
-              {%- endif %}
-              <p class="tl-meta"><time>{{ job.start }}</time> – <time>{{ job.end }}</time> · {{ job.location }}</p>
+              <p class="tl-meta"><time>{{ job.start }}</time> – <time>{{ job.end }}</time> · {{ job.location }}{% if roles|length > 1 %} · {{ roles|length }} roles{% endif %}</p>
             </div>
           </header>
-          {%- if job.get('roles') %}
-          <ol class="tl-roles">
-            {%- for r in job.roles %}
+          <ol class="tl-roles{% if roles|length > 1 %} is-multi{% endif %}">
+            {%- for r in roles %}
             <li class="tl-role">
-              <h4>{{ r.role }}</h4>
-              <p class="tl-meta"><time>{{ r.start }}</time> – <time>{{ r.end }}</time></p>
-              {%- if r.summary %}<p class="tl-summary">{{ r.summary }}</p>{% endif %}
-              {{ points_list(r.points) }}
+              <div class="tl-role-head">
+                <h4>{{ r.role }}</h4>
+                {%- if roles|length > 1 %}<p class="tl-dates"><time>{{ r.start }}</time> – <time>{{ r.end }}</time></p>{% endif %}
+              </div>
+              {%- if r.get('summary') %}<p class="tl-summary">{{ r.summary }}</p>{% endif %}
+              {{ points_list(r.get('points')) }}
             </li>
             {%- endfor %}
           </ol>
-          {%- else %}
-          {%- if job.summary %}<p class="tl-summary">{{ job.summary }}</p>{% endif %}
-          {{ points_list(job.points) }}
-          {%- endif %}
-          {%- if job.tech %}{{ chip_list(job.tech) }}{% endif %}
+          {%- if job.tech %}<div class="tl-stack"><span class="label">Stack</span>{{ chip_list(job.tech) }}</div>{% endif %}
         </article>
       </li>
       {%- endfor %}
@@ -217,28 +231,40 @@
       <h2 id="skills-title">The stack I work in</h2>
       <p class="section-lead">Grouped by the role each plays in a data platform.</p>
     </header>
-    <div class="skills-grid">
-      {%- for s in skills %}
+    <h3 class="tier-title reveal">Core data engineering</h3>
+    <div class="skills-core">
+      {%- for s in skills if s.get('tier') != 'supporting' %}
       <article class="skill-card reveal{% if s.get('groups') or s.get('wide') %} skill-card-wide{% endif %}">
         <div class="skill-head">
           <div class="skill-icon" aria-hidden="true">{{ icon(s.icon) }}</div>
-          <h3>{{ s.category }}</h3>
+          <h4>{{ s.category }}</h4>
         </div>
         {%- if s.get('groups') %}
         <div class="cloud-cols">
           {%- for g in s.groups %}
           <div class="cloud-col">
-            <p class="group-head">{% set gi = tech_icon(g.label) %}{% if gi %}<span class="logo-tile logo-tile-sm">{{ media(gi, 18) }}</span>{% endif %}{{ g.label }}</p>
+            <p class="group-head">{% set gi = tech_icon(g.label) %}{% if gi %}<span class="logo-tile logo-tile-sm">{{ media(gi, 16) }}</span>{% endif %}{{ g.label }}</p>
             {{ chip_list(g['items'], g.label ~ " services", skip=tech_icon(g.label)) }}
           </div>
           {%- endfor %}
         </div>
-        {%- if s.get('items') %}<p class="group-label">Cross-cloud</p>{{ chip_list(s['items'], "Cross-cloud") }}{% endif %}
+        {%- if s.get('items') %}<p class="label group-label">Cross-cloud</p>{{ chip_list(s['items'], "Cross-cloud") }}{% endif %}
         {%- else %}
         {{ chip_list(s['items'], s.category) }}
         {%- endif %}
       </article>
       {%- endfor %}
+    </div>
+    <div class="skills-support reveal">
+      <h3 class="tier-title">Supporting &amp; delivery</h3>
+      <div class="support-list">
+        {%- for s in skills if s.get('tier') == 'supporting' %}
+        <div class="support-row">
+          <div class="support-head"><span class="skill-icon" aria-hidden="true">{{ icon(s.icon) }}</span><h4>{{ s.category }}</h4></div>
+          {{ chip_list(s['items'], s.category) }}
+        </div>
+        {%- endfor %}
+      </div>
     </div>
   </div>
 </section>
@@ -254,15 +280,26 @@
     {%- for c in case_studies %}
     <article class="case reveal" id="cs-{{ c.id }}" aria-labelledby="cs-{{ c.id }}-t">
       <header class="case-head">
-        <p class="case-context"><span class="badge badge-pro">Professional</span> {{ c.context }}</p>
+        <p class="case-meta"><span class="case-index">{{ "%02d"|format(loop.index) }}</span><span aria-hidden="true">/</span>{{ c.context }}</p>
         <h3 id="cs-{{ c.id }}-t">{{ c.title }}</h3>
-        <p class="case-problem">{{ c.problem }}</p>
       </header>
+      <div class="case-summary">
+        <div><h4 class="label">Problem</h4><p>{{ c.problem|metrics }}</p></div>
+        {%- if c.outcomes %}
+        <div><h4 class="label">Outcomes</h4>
+          <ul class="outcome-list">
+            {%- for x in c.outcomes %}<li>{{ icon('check') }}<span>{{ x|metrics }}</span></li>{% endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+      </div>
       {%- if c.diagram %}
       <figure class="arch" aria-label="Architecture: {% for d in c.diagram %}{{ d.label }}{% if not loop.last %} to {% endif %}{% endfor %}">
+        <figcaption class="label">Simplified architecture</figcaption>
         <ol class="arch-flow">
           {%- for d in c.diagram %}{% set ni = tech_icon(d.get('icon') or d.label) %}
           <li class="arch-node">
+            {%- if not loop.first %}<span class="arch-link" style="--i:{{ loop.index0 }}" aria-hidden="true"></span><span class="arch-arrow" aria-hidden="true"></span>{% endif %}
             <span class="logo-tile logo-tile-node">{% if d.get('glyph') %}{{ icon(d.glyph) }}{% elif ni %}{{ media(ni, 26) }}{% else %}{{ icon('flow') }}{% endif %}</span>
             <span class="arch-text"><span class="arch-label">{{ d.label }}</span><span class="arch-sub">{{ d.sub }}</span></span>
           </li>
@@ -270,23 +307,14 @@
         </ol>
       </figure>
       {%- endif %}
-      {%- if c.outcomes %}
-      <ul class="outcome-list">
-        {%- for x in c.outcomes %}<li>{{ icon('check') }}<span>{{ x }}</span></li>{% endfor %}
-      </ul>
-      {%- endif %}
-      {{ chip_list(c.tech) }}
-      <details class="more case-more">
-        <summary><span class="more-open">How it was built</span><span class="more-close">Hide details</span></summary>
+      <div class="case-foot">{{ chip_list(c.tech) }}</div>
+      <details class="case-more">
+        <summary><span class="more-open">How it was built</span><span class="more-close">Hide build details</span><span class="hint">My contribution, solution and challenges</span><span class="chev" aria-hidden="true"></span></summary>
         <div class="case-body">
-          <div class="case-col">
-            <h4>My contribution</h4><p>{{ c.contribution }}</p>
-            <h4>Solution</h4><p>{{ c.solution }}</p>
-          </div>
-          <div class="case-col">
-            {%- if c.challenges %}<h4>Technical challenges</h4>
-            <ul>{% for x in c.challenges %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
-          </div>
+          <div><h4 class="label">My contribution</h4><p>{{ c.contribution|metrics }}</p></div>
+          <div><h4 class="label">Solution</h4><p>{{ c.solution|metrics }}</p></div>
+          {%- if c.challenges %}<div><h4 class="label">Technical challenges</h4>
+            <ul>{% for x in c.challenges %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
         </div>
       </details>
     </article>
@@ -310,7 +338,7 @@
         </a>
         {%- endif %}
         <div class="project-body">
-          <p class="case-context"><span class="badge badge-personal">Personal · GitHub</span></p>
+          <p class="label">Personal project · GitHub</p>
           <h3>{{ pr.title }}</h3>
           <p>{{ pr.description }}</p>
           {%- if pr.result %}<p class="project-result">{{ icon('check') }}<span>{{ pr.result }}</span></p>{% endif %}
@@ -332,7 +360,7 @@
     </header>
     <div class="edu-grid">
       <div class="reveal">
-        <h3 class="col-title">Education</h3>
+        <h3 class="label col-title">Education</h3>
         {%- for e in education %}
         <div class="edu-item edu-with-logo">
           {{ org_logo(e.get('logo'), e.school, "org-logo org-logo-square") }}
@@ -344,7 +372,7 @@
         </div>
         {%- endfor %}
         {%- if memberships %}
-        <h3 class="col-title col-title-gap">Memberships</h3>
+        <h3 class="label col-title">Memberships</h3>
         {%- for m in memberships %}
         <div class="edu-item edu-with-logo">
           {{ org_logo(m.get('logo'), m.org, "org-logo org-logo-square") }}
@@ -357,7 +385,7 @@
         {%- endif %}
       </div>
       <div class="reveal">
-        <h3 class="col-title">Publication</h3>
+        <h3 class="label col-title">Publication</h3>
         {%- for pub in publications %}
         <div class="edu-item edu-with-logo">
           <span class="logo-tile logo-tile-lg">{{ media(tech_icon(pub.get('logo', '')), 30) }}</span>
@@ -367,7 +395,7 @@
           </div>
         </div>
         {%- endfor %}
-        <h3 class="col-title">Certifications</h3>
+        <h3 class="label col-title">Certifications</h3>
         <div class="cert-grid">
         {%- for c in certifications %}
         <div class="edu-item edu-with-logo cert-item">
@@ -390,17 +418,18 @@
     <p class="kicker">07 · Resume & contact</p>
     <h2 id="contact-title">Let's talk data platforms</h2>
     <p class="section-lead">Open to Data Engineer, Senior Data Engineer, Cloud Data Engineer, Data Platform and Analytics Engineer roles.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:{{ p.email }}">{{ icon('mail') }}Email me</a>
+      <a class="btn btn-secondary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
+      <a class="btn btn-secondary" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download PDF</a>
+    </div>
     <ul class="contact-list">
       <li><a href="mailto:{{ p.email }}"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('gmail') }}" alt="" width="18" height="18"></span><span>{{ p.email }}</span></a></li>
       <li><a href="{{ p.linkedin }}" target="_blank" rel="noopener"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('linkedin') }}" alt="" width="18" height="18"></span><span>LinkedIn</span></a></li>
       <li><a href="{{ p.github }}" target="_blank" rel="noopener"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('github') }}" alt="" width="18" height="18"></span><span>GitHub</span></a></li>
       <li><span class="contact-static">{{ icon('pin') }}<span>{{ p.location }}</span></span></li>
     </ul>
-    <div class="hero-actions center">
-      <a class="btn btn-primary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
-      <a class="btn btn-ghost" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download resume (PDF)</a>
-    </div>
-    <p class="contact-orgs-label">Experience across</p>
+    <p class="label contact-orgs-label">Experience across</p>
     <ul class="contact-orgs" aria-label="Companies I have worked with">
       {%- for e in experience %}<li title="{{ e.company }}">{{ org_logo(e.logo, e.company, 'org-logo org-logo-dark' if e.get('logo_dark') else 'org-logo') }}</li>{% endfor %}
     </ul>
@@ -416,6 +445,8 @@
     <p><a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
+
+<a class="to-top" href="#top" aria-label="Back to top">{{ icon('arrow') }}</a>
 
 <script src="js/main.js?v={{ build_id }}" defer></script>
 </body>
