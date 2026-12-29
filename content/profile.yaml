@@ -226,7 +226,7 @@ case_studies:
     title: "Search analytics platform: Hadoop to GCP"
     context: "Yahoo"
     problem: "Dozens of hourly and daily search metrics pipelines ran on Hadoop with Pig, Hive, Java UDFs and Oozie: no documentation, years of patches, and tied to an on-prem platform being retired. The largest daily session pipeline alone reads ~500 GB and produces 140–180 million rows."
-    contribution: "Designed the target architecture and the implementation approach, did the groundwork of reconstructing each pipeline's logic, then rebuilt 40+ pipelines on GCP through production rollout, while keeping the legacy system running with on-call fixes and ad-hoc changes until cutover."
+    contribution: "Designed the target architecture and the implementation approach, proved it out with a couple of POCs, did the groundwork of reconstructing each pipeline's logic, then rebuilt 40+ pipelines on GCP through production rollout, while keeping the legacy system running with on-call fixes and ad-hoc changes until cutover."
     solution: "Legacy logic re-implemented as BigQuery SQL, Dataform models, stored procedures and PySpark; Oozie replaced by Airflow on Cloud Composer and Cloud Workflows with dependency checks, retries, backfills and SLA monitoring. Each daily run processes the prior day's data, and outputs are exported via GCS to Amazon S3 for AWS teams."
     challenges:
       - "Zero documentation: each pipeline's behaviour had to be rebuilt from code, data and outputs, then planned before anything moved."
