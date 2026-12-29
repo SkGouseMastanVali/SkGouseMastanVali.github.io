@@ -43,7 +43,7 @@ person:
     - "Terraform · CI/CD"
 
 # Logos shown in a strip under the hero. Names must exist in `icons:` below.
-hero_stack: ["Python", "PySpark", "Hadoop", "BigQuery", "Databricks", "Snowflake", "Airflow", "Kafka", "Google Cloud", "AWS", "Azure", "Terraform", "Docker", "GitHub Actions"]
+hero_stack: ["Python", "SQL", "PySpark", "Hadoop", "BigQuery", "Databricks", "Snowflake", "Airflow", "Kafka", "Google Cloud", "AWS", "Azure", "Terraform", "Docker", "GitHub Actions"]
 
 summary:
   paragraphs:
