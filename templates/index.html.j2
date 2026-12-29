@@ -344,6 +344,18 @@
           </div>
         </div>
         {%- endfor %}
+        {%- if memberships %}
+        <h3 class="col-title col-title-gap">Memberships</h3>
+        {%- for m in memberships %}
+        <div class="edu-item edu-with-logo">
+          {{ org_logo(m.get('logo'), m.org, "org-logo org-logo-square") }}
+          <div>
+            <h4>{{ m.org }}</h4>
+            <p>{{ m.role }}</p>
+          </div>
+        </div>
+        {%- endfor %}
+        {%- endif %}
       </div>
       <div class="reveal">
         <h3 class="col-title">Publication</h3>
