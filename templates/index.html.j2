@@ -1,0 +1,410 @@
+{%- macro media(ic, px=14) -%}
+{%- if ic.startswith('glyph:') %}<span class="glyph" style="width:{{ px+4 }}px;height:{{ px+4 }}px">{{ icon(ic[6:]) }}</span>{% elif ic %}<img src="{{ ic }}" alt="" width="{{ px }}" height="{{ px }}" loading="lazy">{% endif -%}
+{%- endmacro -%}
+{%- macro chip_list(names, label="Technologies used", cls="chips chips-sm", skip="") -%}
+<ul class="{{ cls }}" aria-label="{{ label }}">
+  {%- for n in names %}{% set ic = tech_icon(n) %}{% if ic == skip %}{% set ic = "" %}{% endif %}<li{% if ic %} class="has-icon"{% endif %}>{% if ic %}<span class="chip-logo">{{ media(ic, 14) }}</span>{% endif %}{{ n }}</li>{% endfor %}
+</ul>
+{%- endmacro -%}
+{%- macro org_logo(src, name, cls="org-logo") -%}
+<span class="{{ cls }}">{% if src %}<img src="{{ src }}" alt="{{ name }} logo" loading="lazy">{% else %}<span class="org-initials" aria-hidden="true">{{ name.split()|map('first')|join('')|upper }}</span><span class="sr-only">{{ name }}</span>{% endif %}</span>
+{%- endmacro -%}
+{%- macro points_list(points, keep=3) -%}
+{%- if points %}
+<ul class="tl-points">
+  {%- for pt in points[:keep] %}<li>{{ pt }}</li>{% endfor %}
+</ul>
+{%- if points|length > keep %}
+<details class="more">
+  <summary><span class="more-open">Show {{ points|length - keep }} more</span><span class="more-close">Show less</span></summary>
+  <ul class="tl-points">
+    {%- for pt in points[keep:] %}<li>{{ pt }}</li>{% endfor %}
+  </ul>
+</details>
+{%- endif %}
+{%- endif %}
+{%- endmacro -%}
+{%- set p = person -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="keywords" content="{{ site.keywords }}">
+  <meta name="author" content="{{ p.name }}">
+  <link rel="canonical" href="{{ site.url }}">
+  <meta name="theme-color" content="#0a1120">
+
+  <!-- Open Graph / LinkedIn preview -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{ site.url }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ p.name }}, {{ p.title }}">
+  <meta property="profile:first_name" content="{{ p.name.split(' ')[0] }}">
+  <meta property="profile:last_name" content="{{ p.name.split(' ')[-1] }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.title }}">
+  <meta name="twitter:description" content="{{ site.description }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ site.og_image }}">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v={{ build_id }}">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <script type="application/ld+json">{{ json_ld | safe }}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="{{ p.name }}, back to top">
+      <span class="brand-mark" aria-hidden="true">{{ p.initials }}</span>
+      <span class="brand-name">{{ p.short_name }}</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+      <span class="sr-only">Menu</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Expertise</a></li>
+      <li><a href="#case-studies">Case studies</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="hero-graph" viewBox="0 0 600 600" preserveAspectRatio="xMaxYMid meet">
+      <defs>
+        <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g class="edges" stroke="url(#edge)" stroke-width="1.2" fill="none">
+        <path id="e1" d="M120 120 C210 120 200 220 320 220"/>
+        <path id="e2" d="M120 300 C210 300 200 220 320 220"/>
+        <path id="e3" d="M120 300 C210 300 200 400 320 400"/>
+        <path id="e4" d="M120 480 C210 480 200 400 320 400"/>
+        <path id="e5" d="M320 220 C420 220 440 310 530 310"/>
+        <path id="e6" d="M320 400 C420 400 440 310 530 310"/>
+      </g>
+      <g class="nodes">
+        <circle cx="120" cy="120" r="5"/><circle cx="120" cy="300" r="5"/><circle cx="120" cy="480" r="5"/>
+        <circle cx="320" cy="220" r="7"/><circle cx="320" cy="400" r="7"/><circle cx="530" cy="310" r="9"/>
+      </g>
+      <g class="packets">
+        <circle r="2.6"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+        <circle r="2.6"><animateMotion dur="6s" begin="-1s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+        <circle r="2.6"><animateMotion dur="5.5s" begin="-2s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+        <circle r="2.6"><animateMotion dur="4.5s" begin="-.5s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+        <circle r="2.6"><animateMotion dur="4.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+      </g>
+    </svg>
+  </div>
+  <div class="container hero-inner">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ p.title }} · {{ p.location }}</p>
+    <h1 id="hero-title">{{ p.name }}</h1>
+    <p class="hero-tagline">{{ p.tagline }}</p>
+    <p class="hero-intro">{{ p.intro }}</p>
+    <ul class="chips hero-chips" aria-label="Core expertise">
+      {%- for e in p.expertise %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
+      <a class="btn btn-ghost" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download</a>
+      <a class="btn btn-ghost" href="{{ p.linkedin }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('linkedin') }}" alt="" width="18" height="18"></span>LinkedIn</a>
+      <a class="btn btn-ghost" href="{{ p.github }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('github') }}" alt="" width="18" height="18"></span>GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="stack-band" aria-label="Tools I build with">
+  <div class="container stack-inner">
+    <p class="stack-label">Tools I build with</p>
+    <ul class="stack-logos">
+      {%- for n in hero_stack %}
+      <li title="{{ n }}"><span class="logo-tile">{{ media(tech_icon(n), 28) }}</span><span class="stack-name">{{ n }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="section" id="summary" aria-labelledby="summary-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">01 · Professional summary</p>
+      <h2 id="summary-title">Reliable data platforms, end to end</h2>
+    </header>
+    <div class="summary-grid">
+      <div class="summary-text reveal">
+        {%- for para in summary.paragraphs %}<p>{{ para }}</p>{% endfor %}
+      </div>
+      <dl class="stats reveal">
+        {%- for h in summary.highlights %}
+        <div class="stat"><dt>{{ h.label }}</dt><dd>{{ h.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="section section-alt" id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">02 · Professional experience</p>
+      <h2 id="experience-title">Where I've built</h2>
+    </header>
+    <ol class="timeline">
+      {%- for job in experience %}
+      <li class="tl-item reveal">
+        <div class="tl-marker" aria-hidden="true"></div>
+        <article class="tl-card">
+          <header class="tl-head">
+            {{ org_logo(job.get('logo'), job.company, 'org-logo org-logo-dark' if job.get('logo_dark') else 'org-logo') }}
+            <div class="tl-head-text">
+              {%- if job.get('roles') %}
+              <h3 class="tl-company">{{ job.company }}</h3>
+              {%- else %}
+              <h3>{{ job.role }}</h3>
+              <p class="tl-org">{{ job.company }}</p>
+              {%- endif %}
+              <p class="tl-meta"><time>{{ job.start }}</time> – <time>{{ job.end }}</time> · {{ job.location }}</p>
+            </div>
+          </header>
+          {%- if job.get('roles') %}
+          <ol class="tl-roles">
+            {%- for r in job.roles %}
+            <li class="tl-role">
+              <h4>{{ r.role }}</h4>
+              <p class="tl-meta"><time>{{ r.start }}</time> – <time>{{ r.end }}</time></p>
+              {%- if r.summary %}<p class="tl-summary">{{ r.summary }}</p>{% endif %}
+              {{ points_list(r.points) }}
+            </li>
+            {%- endfor %}
+          </ol>
+          {%- else %}
+          {%- if job.summary %}<p class="tl-summary">{{ job.summary }}</p>{% endif %}
+          {{ points_list(job.points) }}
+          {%- endif %}
+          {%- if job.tech %}{{ chip_list(job.tech) }}{% endif %}
+        </article>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">03 · Technical expertise</p>
+      <h2 id="skills-title">The stack I work in</h2>
+      <p class="section-lead">Grouped by the role each plays in a data platform.</p>
+    </header>
+    <div class="skills-grid">
+      {%- for s in skills %}
+      <article class="skill-card reveal{% if s.get('groups') or s.get('wide') %} skill-card-wide{% endif %}">
+        <div class="skill-head">
+          <div class="skill-icon" aria-hidden="true">{{ icon(s.icon) }}</div>
+          <h3>{{ s.category }}</h3>
+        </div>
+        {%- if s.get('groups') %}
+        <div class="cloud-cols">
+          {%- for g in s.groups %}
+          <div class="cloud-col">
+            <p class="group-head">{% set gi = tech_icon(g.label) %}{% if gi %}<span class="logo-tile logo-tile-sm">{{ media(gi, 18) }}</span>{% endif %}{{ g.label }}</p>
+            {{ chip_list(g['items'], g.label ~ " services", skip=tech_icon(g.label)) }}
+          </div>
+          {%- endfor %}
+        </div>
+        {%- if s.get('items') %}<p class="group-label">Cross-cloud</p>{{ chip_list(s['items'], "Cross-cloud") }}{% endif %}
+        {%- else %}
+        {{ chip_list(s['items'], s.category) }}
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section class="section section-alt" id="case-studies" aria-labelledby="cs-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">04 · Engineering case studies</p>
+      <h2 id="cs-title">Professional work, generalized</h2>
+      <p class="section-lead">Simplified architectures. No internal names, code, data or infrastructure details.</p>
+    </header>
+    {%- for c in case_studies %}
+    <article class="case reveal" id="cs-{{ c.id }}" aria-labelledby="cs-{{ c.id }}-t">
+      <header class="case-head">
+        <p class="case-context"><span class="badge badge-pro">Professional</span> {{ c.context }}</p>
+        <h3 id="cs-{{ c.id }}-t">{{ c.title }}</h3>
+        <p class="case-problem">{{ c.problem }}</p>
+      </header>
+      {%- if c.diagram %}
+      <figure class="arch" aria-label="Architecture: {% for d in c.diagram %}{{ d.label }}{% if not loop.last %} to {% endif %}{% endfor %}">
+        <ol class="arch-flow">
+          {%- for d in c.diagram %}{% set ni = tech_icon(d.get('icon') or d.label) %}
+          <li class="arch-node">
+            <span class="logo-tile logo-tile-node">{% if d.get('glyph') %}{{ icon(d.glyph) }}{% elif ni %}{{ media(ni, 26) }}{% else %}{{ icon('flow') }}{% endif %}</span>
+            <span class="arch-text"><span class="arch-label">{{ d.label }}</span><span class="arch-sub">{{ d.sub }}</span></span>
+          </li>
+          {%- endfor %}
+        </ol>
+      </figure>
+      {%- endif %}
+      {%- if c.outcomes %}
+      <ul class="outcome-list">
+        {%- for x in c.outcomes %}<li>{{ icon('check') }}<span>{{ x }}</span></li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {{ chip_list(c.tech) }}
+      <details class="more case-more">
+        <summary><span class="more-open">How it was built</span><span class="more-close">Hide details</span></summary>
+        <div class="case-body">
+          <div class="case-col">
+            <h4>My contribution</h4><p>{{ c.contribution }}</p>
+            <h4>Solution</h4><p>{{ c.solution }}</p>
+          </div>
+          <div class="case-col">
+            {%- if c.challenges %}<h4>Technical challenges</h4>
+            <ul>{% for x in c.challenges %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </div>
+      </details>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">05 · Personal projects</p>
+      <h2 id="projects-title">From my public GitHub</h2>
+    </header>
+    <div class="projects-grid">
+      {%- for pr in projects %}
+      <article class="project-card reveal">
+        {%- if pr.get('image') %}
+        <a class="project-cover" href="{{ pr.repo }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="{{ pr.image }}" alt="" loading="lazy">
+        </a>
+        {%- endif %}
+        <div class="project-body">
+          <p class="case-context"><span class="badge badge-personal">Personal · GitHub</span></p>
+          <h3>{{ pr.title }}</h3>
+          <p>{{ pr.description }}</p>
+          {%- if pr.result %}<p class="project-result">{{ icon('check') }}<span>{{ pr.result }}</span></p>{% endif %}
+          {{ chip_list(pr.tech) }}
+          <a class="link-arrow" href="{{ pr.repo }}" target="_blank" rel="noopener">{{ icon('github') }}View repository<span class="sr-only">: {{ pr.title }}</span> {{ icon('arrow') }}</a>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="section section-alt" id="education" aria-labelledby="edu-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">06 · Education, publications & certifications</p>
+      <h2 id="edu-title">Foundations</h2>
+    </header>
+    <div class="edu-grid">
+      <div class="reveal">
+        <h3 class="col-title">Education</h3>
+        {%- for e in education %}
+        <div class="edu-item edu-with-logo">
+          {{ org_logo(e.get('logo'), e.school, "org-logo org-logo-square") }}
+          <div>
+            <h4>{{ e.degree }}</h4>
+            <p>{{ e.school }} · {{ e.location }}</p>
+            <p class="muted">{{ e.dates }}</p>
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+      <div class="reveal">
+        <h3 class="col-title">Publication</h3>
+        {%- for pub in publications %}
+        <div class="edu-item edu-with-logo">
+          <span class="logo-tile logo-tile-lg">{{ media(tech_icon(pub.get('logo', '')), 30) }}</span>
+          <div>
+            <h4><a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a></h4>
+            <p class="muted">{{ pub.venue }}</p>
+          </div>
+        </div>
+        {%- endfor %}
+        <h3 class="col-title">Certifications</h3>
+        <div class="cert-grid">
+        {%- for c in certifications %}
+        <div class="edu-item edu-with-logo cert-item">
+          <span class="logo-tile logo-tile-lg">{{ media(tech_icon(c.get('logo', '')), 30) }}</span>
+          <div>
+            <h4>{% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h4>
+            <p class="muted">{{ c.issuer }}{% if c.get('date') %} · {{ c.date }}{% endif %}{% if c.url %} · <a class="verify" href="{{ c.url }}" target="_blank" rel="noopener">Verify<span class="sr-only"> {{ c.name }}</span></a>{% endif %}</p>
+          </div>
+        </div>
+        {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-inner reveal">
+    <p class="kicker">07 · Resume & contact</p>
+    <h2 id="contact-title">Let's talk data platforms</h2>
+    <p class="section-lead">Open to Data Engineer, Senior Data Engineer, Cloud Data Engineer, Data Platform and Analytics Engineer roles.</p>
+    <ul class="contact-list">
+      <li><a href="mailto:{{ p.email }}"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('gmail') }}" alt="" width="18" height="18"></span><span>{{ p.email }}</span></a></li>
+      <li><a href="{{ p.linkedin }}" target="_blank" rel="noopener"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('linkedin') }}" alt="" width="18" height="18"></span><span>LinkedIn</span></a></li>
+      <li><a href="{{ p.github }}" target="_blank" rel="noopener"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('github') }}" alt="" width="18" height="18"></span><span>GitHub</span></a></li>
+      <li><span class="contact-static">{{ icon('pin') }}<span>{{ p.location }}</span></span></li>
+    </ul>
+    <div class="hero-actions center">
+      <a class="btn btn-primary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
+      <a class="btn btn-ghost" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download resume (PDF)</a>
+    </div>
+    <p class="contact-orgs-label">Experience across</p>
+    <ul class="contact-orgs" aria-label="Companies I have worked with">
+      {%- for e in experience %}<li title="{{ e.company }}">{{ org_logo(e.logo, e.company, 'org-logo org-logo-dark' if e.get('logo_dark') else 'org-logo') }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ year }} {{ p.name }}</p>
+    <p class="credits">Logos are trademarks of their owners. Tech icons: <a href="https://devicon.dev" target="_blank" rel="noopener">Devicon</a> (MIT) and <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0), <a href="https://github.com/gilbarbara/logos" target="_blank" rel="noopener">SVG Logos</a> (CC0), Google Cloud and IBM Carbon icons (Apache 2.0). AWS and Azure service icons from the official AWS and Microsoft architecture icon sets. NEC logo by Educationhouse, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js?v={{ build_id }}" defer></script>
+</body>
+</html>

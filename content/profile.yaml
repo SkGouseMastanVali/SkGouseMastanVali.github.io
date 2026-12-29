@@ -1,0 +1,565 @@
+# =====================================================================
+#  PORTFOLIO CONTENT — edit this file to update the website.
+#  Every section of the site is generated from here. No HTML needed.
+#  After editing:  python build.py   (or just push to main; GitHub
+#  Actions rebuilds and redeploys automatically).
+# =====================================================================
+
+site:
+  url: "https://skgousemastanvali.github.io/"       # GitHub Pages URL (lowercase)
+  title: "Gouse Mastan Vali Shaik | Data Engineer"
+  description: >-
+    Data Engineer in Texas building cloud data platforms across GCP, AWS and
+    Azure: PySpark, SQL, Airflow, Databricks, Snowflake, Terraform. Hadoop-to-cloud
+    migration, cross-cloud pipelines and data quality at scale.
+  keywords: "Data Engineer, Cloud Data Engineer, Data Platform Engineer, Python Data Engineer, Analytics Engineer, GCP, AWS, Azure, Databricks, BigQuery, PySpark, Airflow, Snowflake, Terraform, Texas"
+  og_image: "img/og-image.png"
+
+person:
+  name: "Gouse Mastan Vali Shaik"
+  short_name: "Gouse Shaik"
+  initials: "GS"
+  title: "Data Engineer"
+  tagline: "Multi-cloud data platforms · GCP · AWS · Azure"
+  location: "Texas, USA"
+  email: "gousemvshaik@gmail.com"
+  linkedin: "https://www.linkedin.com/in/gousemv-dataanalyst-engineer-scientist/"
+  github: "https://github.com/SkGouseMastanVali"
+  resume_pdf: "resume/Gouse_Shaik_Data_Engineer_Resume.pdf"
+  # Shown in the hero. Keep it to 2 sentences.
+  intro: >-
+    I design, build and run data platforms: batch and event-driven pipelines,
+    warehouses and cross-cloud delivery, with the quality checks and automation
+    that keep them reliable. Currently a Senior Software Development Engineer at
+    Yahoo, building the product data pipelines behind its commerce catalog.
+  expertise:            # hero chips — the first things a recruiter sees
+    - "Batch & event-driven pipelines"
+    - "PySpark · SQL · Databricks"
+    - "Hadoop-to-cloud migration"
+    - "Airflow orchestration"
+    - "Multi-cloud: GCP · AWS · Azure"
+    - "Data quality & reconciliation"
+    - "Terraform · CI/CD"
+
+# Logos shown in a strip under the hero. Names must exist in `icons:` below.
+hero_stack: ["Python", "PySpark", "Hadoop", "BigQuery", "Databricks", "Snowflake", "Airflow", "Kafka", "Google Cloud", "AWS", "Azure", "Terraform", "Docker", "GitHub Actions"]
+
+summary:
+  paragraphs:
+    - >-
+      Data Engineer with nearly 5 years across Yahoo, Sabre, Sriven Info and
+      Tata Consultancy Services. I design batch and event-driven pipelines,
+      model warehouses, migrate legacy Hadoop workloads to the cloud and move
+      data reliably across GCP, AWS and Azure, with the data quality checks,
+      orchestration, CI/CD and on-call ownership that keep them trustworthy in
+      production. Master's in Computing and Data Science, with published IEEE
+      research.
+  # Headline figures — every one comes from the resume. Keep them verifiable.
+  highlights:
+    - value: "40+"
+      label: "Hadoop pipelines rebuilt in the cloud"
+    - value: "140–180M"
+      label: "rows per day from one migrated pipeline"
+    - value: "30%"
+      label: "faster PySpark ETL execution"
+    - value: "99.9%"
+      label: "data accuracy across warehouse layers"
+
+# ---------------------------------------------------------------------
+# EXPERIENCE — newest first. `type` (Employer / Contract) is for your own
+# records and is not displayed. For several titles at one company, use
+# `roles:` as in the Yahoo entry.
+# ---------------------------------------------------------------------
+experience:
+  - company: "Yahoo"
+    logo: "logos/org/yahoo.svg"
+    type: "Contract"          # for your records; not shown on the site
+    location: "USA"
+    start: "Aug 2025"
+    end: "Present"
+    # Several titles at one company: list them newest first under roles.
+    roles:
+      - role: "Senior Software Development Engineer"
+        start: "Oct 2026"
+        end: "Present"
+        summary: "Commerce Engineering: retailer product data extraction and quality for the next-generation commerce catalog."
+        points:
+          - "Extended Yahoo's product data service to 30+ US and Canadian retailers, extracting variant-level price, stock, GTIN, specifications and images from structured page data and retailer APIs."
+          - "Delivered Canadian parity for 16 retail storefronts: locale-aware links, CAD pricing and French-language product pages."
+          - "Building a shared Shopify product handler with per-store profiles, so a new Shopify retailer becomes configuration instead of new code."
+          - "Fixed production data-accuracy issues: prices and stock bound to the wrong variant, sale vs list price, discontinued-product detection and redirected product links."
+          - "Restored extraction for retailers that blocked page requests by moving to their app APIs and browser-rendered fetches."
+          - "Refactored and fixture-tested 14 retailer extractors on a FastAPI service with Redis-backed workers, PostgreSQL and Kubernetes; 60+ merged pull requests through code review."
+      - role: "Data Engineer (SDE II)"
+        start: "Aug 2025"
+        end: "Sep 2026"
+        summary: "Search Core Engineering: search data platform modernization, cross-cloud delivery and AI-assisted reporting."
+        points:
+          - "Designed the target GCP architecture and migration approach, then reverse-engineered 40+ undocumented hourly and daily Hadoop pipelines for Yahoo Search and rebuilt them with BigQuery, Dataform and PySpark through production rollout."
+          - "Kept the legacy Hadoop pipelines running during the migration: on-call fixes and ad-hoc changes until each pipeline cut over."
+          - "Migrated a daily search-session pipeline that processes ~500 GB of input and writes 140–180 million rows per day, orchestrated in Airflow and delivered to both BigQuery and AWS."
+          - "Rewrote legacy Java UDFs and Pig/Hive logic as SQL, JavaScript, stored procedures and PySpark for sessionization, query classification and search metrics."
+          - "Replaced Oozie with Apache Airflow on Cloud Composer and Google Cloud Workflows, adding dependency checks, retries, backfills and SLA monitoring."
+          - "Built the daily cross-cloud pipeline exporting search fact feeds from BigQuery as Parquet and copying them to Amazon S3 via ephemeral Dataproc, registered in a cross-account Glue catalog for Athena."
+          - "Validated migration accuracy across 5 timezone variants with reconciliation, schema checks and partition monitoring; mapped legacy event keys to GA4."
+          - "Built a Gemini-based analyst agent on Cloud Run that writes the daily KPI brief with z-score anomaly callouts and answers metric questions in Slack, grounded in live BigQuery data."
+          - "Managed infrastructure with Terraform, automated testing and deployment through GitHub Actions, and wrote the handover architecture docs and operations playbook."
+    tech: ["Python", "SQL", "BigQuery", "Dataform", "PySpark", "Airflow", "Cloud Composer", "GCS", "Amazon S3", "AWS Glue", "Cloud Run", "FastAPI", "PostgreSQL", "Redis", "Kubernetes", "Terraform", "GitHub Actions"]
+
+  - company: "Sabre Corporation"
+    logo: "logos/org/sabre.svg"
+    role: "Data Engineer / Data Scientist"
+    type: "Contract"
+    location: "USA"
+    start: "Jun 2024"
+    end: "Aug 2025"
+    summary: "Data pipelines and analytics for a classless airline revenue management platform."
+    points:
+      - "Designed and automated cloud-native pipelines with Python, Cloud Functions, Pub/Sub, GCS and BigQuery to ingest, validate, transform and load airline pricing and booking data — reducing manual work by 40%."
+      - "Built pre- and post-processing frameworks for file extraction, validation, transformation, reconciliation and quality checks."
+      - "Analyzed pricing, revenue and demand trends for bid-price optimization; visualized KPIs (load factor, expected revenue, yield, average fare) in Plotly, improving reporting accuracy by 30%."
+      - "Developed and deployed microservices and regression models on GCP for revenue forecasting, improving pricing strategies by 15%."
+    tech: ["Python", "Cloud Functions", "Pub/Sub", "GCS", "BigQuery", "Plotly", "Regression models"]
+
+  - company: "Sriven Info Inc"
+    logo: "logos/org/sriven.png"   # emblem from sriveninfo.ai
+    logo_dark: true                # gold logo reads better on a dark tile
+    role: "Data Engineer"
+    type: "Employer"
+    location: "USA"
+    start: "Jun 2023"
+    end: "Jun 2024"
+    summary: "PySpark ETL, Snowflake warehousing and serverless AWS ingestion."
+    points:
+      - "Developed high-performance PySpark ETL workflows, reducing execution time by 30%."
+      - "Implemented Snowflake data warehousing with data models and optimized SQL for scalable analytics."
+      - "Built serverless pipelines with Amazon S3 and Lambda to automate ingestion, transformation and data movement."
+      - "Designed and maintained a star schema model to speed up reporting queries over large datasets."
+    tech: ["PySpark", "Snowflake", "SQL", "Amazon S3", "AWS Lambda", "Star schema"]
+
+  - company: "Tata Consultancy Services"
+    logo: "logos/org/tcs.svg"
+    role: "ETL Developer"
+    type: "Employer"
+    location: "India"
+    start: "Aug 2021"
+    end: "Jul 2022"
+    summary: "Enterprise ETL on Informatica PowerCenter with Oracle and SQL Server."
+    points:
+      - "Integrated Informatica PowerCenter with Oracle and SQL Server for high-volume processing of up to 500 GB daily."
+      - "Validated and reconciled data across staging, warehouse and reporting layers, achieving 99.9% data accuracy."
+      - "Built reusable mappings and mapplets across regions, improving development efficiency by 20%."
+      - "Streamlined ETL scheduling in Informatica, reducing support effort by 25%."
+    tech: ["Informatica PowerCenter", "Oracle", "SQL Server", "PL/SQL", "ETL"]
+
+  - company: "DXC Technology"
+    logo: "logos/org/dxc.svg"
+    role: "Data Analyst Trainee"
+    type: "Employer"
+    location: "India"
+    start: "May 2021"
+    end: "Aug 2021"
+    summary: "Enterprise data extraction and Power BI reporting on IBM AS400 and DB2."
+    points:
+      - "Extracted, transformed and analyzed enterprise data from IBM AS400 (iSeries) and DB2 databases for reporting and operational use cases."
+      - "Automated recurring data preparation and reporting tasks, improving data availability and reducing manual effort."
+      - "Built Power BI reports and dashboards on AS400 and DB2 data, improving visibility into key business metrics."
+    tech: ["IBM AS400 (iSeries)", "DB2", "SQL", "Power BI"]
+
+# ---------------------------------------------------------------------
+# SKILLS — grouped by category. `icon` is one of:
+#   code, flow, cloud, cluster, warehouse, orchestrate, database, infra, api, ai
+# ---------------------------------------------------------------------
+skills:
+  - category: "Programming & SQL"
+    icon: code
+    items: ["Python", "SQL", "PySpark", "Java", "JavaScript", "Shell", "HiveQL", "PL/SQL", "T-SQL", "R"]
+  - category: "Data Engineering & ETL/ELT"
+    icon: flow
+    items: ["ETL / ELT design", "Dataform", "dbt", "Informatica PowerCenter", "Data modeling", "Data quality & reconciliation", "Dataform assertions", "BigQuery UDFs", "HyperLogLog sketches", "Web data extraction", "JSON-LD / HTML parsing"]
+  - category: "Cloud Platforms"
+    icon: cloud
+    # Sub-groups are shown with equal weight, one labelled row each.
+    groups:
+      - label: "Google Cloud"
+        items: ["BigQuery", "Dataform", "Cloud Storage", "Dataproc", "Cloud Functions", "Pub/Sub", "Cloud Run", "Composer", "Workflows", "Vertex AI", "Cloud Scheduler", "Cloud Build", "Data Transfer Service"]
+      - label: "AWS"
+        items: ["S3", "Glue", "Lake Formation", "Athena", "Redshift", "Lambda", "EMR", "Step Functions", "SQS"]
+      - label: "Azure"
+        items: ["Data Factory", "Databricks", "ADLS Gen2", "Synapse Analytics", "Functions", "Blob Storage", "Service Bus"]
+    items: ["IAM", "Workload Identity Federation (OIDC)", "Multi-cloud data transfer"]
+  - category: "Distributed Data Processing"
+    icon: cluster
+    items: ["Apache Spark (PySpark)", "Databricks", "Hadoop", "Hive", "HDFS", "Kafka", "Parquet", "Avro"]
+  - category: "Data Warehousing"
+    icon: warehouse
+    items: ["BigQuery", "Snowflake", "Amazon Redshift", "Azure Synapse", "Databricks", "Star schema", "Partitioning"]
+  - category: "Workflow Orchestration"
+    icon: orchestrate
+    items: ["Apache Airflow", "Cloud Composer", "Google Cloud Workflows", "AWS Step Functions", "Azure Data Factory", "Oozie (migration)", "Backfills & SLAs"]
+  - category: "Databases"
+    icon: database
+    items: ["PostgreSQL", "Oracle", "Microsoft SQL Server", "AlloyDB", "IBM DB2", "Redis"]
+  - category: "Infrastructure & CI/CD"
+    icon: infra
+    items: ["Terraform", "GitHub Actions", "Cloud Build", "Docker", "Kubernetes", "GKE", "Helm", "Git", "Bazel", "Datadog", "Pytest", "Observability & alerting"]
+  - category: "Backend Services & APIs"
+    icon: api
+    items: ["FastAPI", "Pydantic", "REST APIs", "asyncio / aiohttp", "Microservices", "Redis task queues", "Cloud Run services", "Slack API", "Confluence API"]
+  - category: "Analytics & AI Integration"
+    icon: ai
+    items: ["Gemini (Vertex AI)", "LLM agents & tool calling", "AI agents for reporting", "Machine learning & NLP", "Regression / forecasting", "GA4", "Power BI", "Tableau", "Plotly"]
+  - category: "Engineering Practices"
+    icon: grid
+    wide: true          # full-width card
+    items: ["Agile / Scrum", "Jira", "Linear", "Confluence", "Git & GitHub", "Code review", "CI/CD", "Unit & fixture testing", "Design docs & architecture", "On-call & incident response", "Runbooks & handover docs", "Slack"]
+
+# ---------------------------------------------------------------------
+# CASE STUDIES — professional work, generalized. No internal names,
+# code, datasets or infrastructure details. `diagram` stages render as
+# an architecture flow (left → right; stacks vertically on mobile).
+# Each stage shows the logo matching its label (see `icons:`); override
+# with `icon: "<tool name>"`, or use a plain symbol with `glyph:`
+# (arrow, clock, ai, chat, doc, flow, database, cloud).
+# ---------------------------------------------------------------------
+case_studies:
+  - id: "product-data"
+    title: "Retailer product data for a commerce catalog"
+    context: "Yahoo"
+    problem: "A commerce catalog is only as good as its product data: accurate, variant-level price, stock and details from dozens of retailers whose pages, APIs, locales and bot defenses keep changing."
+    contribution: "Extended the product data service to 30+ US and Canadian retailers, fixed production accuracy bugs, refactored and test-covered 14 extractors, and am building a shared Shopify handler with per-store profiles."
+    solution: "A FastAPI service receives product links; a queue manager skips fresh records and hands the rest to Redis-backed workers. Per-retailer extractors read structured page data (JSON-LD, embedded state), retailer APIs or rendered pages, normalize everything to one variant model and store it in PostgreSQL. Shared handlers cover whole platforms such as Shopify, with store-specific behaviour kept in profiles."
+    challenges:
+      - "Variant correctness: the price and stock returned must belong to the exact colour and size in the link, not the page default."
+      - "Regional parity: Canadian storefronts need locale-aware URLs, CAD prices and French-language pages handled the same as US ones."
+      - "Sites change or block requests without notice, so extractors are backed by fixture tests from real pages."
+    outcomes:
+      - "30+ retailers supported, including 16 Canadian storefronts."
+      - "60+ merged pull requests through code review, each with fixture-backed tests."
+      - "Fewer silent errors: discontinued products, redirects and sale prices handled explicitly."
+    tech: ["Python", "FastAPI", "Pydantic", "Redis", "PostgreSQL", "Kubernetes", "Helm", "Docker", "Pytest", "Datadog", "JSON-LD / HTML parsing"]
+    diagram:
+      - { label: "Product links", sub: "US · Canada", glyph: "globe" }
+      - { label: "Queue manager", sub: "Skip fresh records", icon: "Redis" }
+      - { label: "FastAPI", sub: "Product service" }
+      - { label: "Extractors", sub: "JSON-LD · APIs", glyph: "code" }
+      - { label: "PostgreSQL", sub: "Variant model" }
+      - { label: "Catalog", sub: "Price · stock · GTIN", glyph: "grid" }
+
+  - id: "hadoop-to-gcp"
+    title: "Search analytics platform: Hadoop to GCP"
+    context: "Yahoo"
+    problem: "Dozens of hourly and daily search metrics pipelines ran on Hadoop with Pig, Hive, Java UDFs and Oozie: no documentation, years of patches, and tied to an on-prem platform being retired. The largest daily session pipeline alone reads ~500 GB and produces 140–180 million rows."
+    contribution: "Designed the target architecture and the implementation approach, did the groundwork of reconstructing each pipeline's logic, then rebuilt 40+ pipelines on GCP through production rollout, while keeping the legacy system running with on-call fixes and ad-hoc changes until cutover."
+    solution: "Legacy logic re-implemented as BigQuery SQL, Dataform models, stored procedures and PySpark; Oozie replaced by Airflow on Cloud Composer and Cloud Workflows with dependency checks, retries, backfills and SLA monitoring. Each daily run processes the prior day's data, and outputs are exported via GCS to Amazon S3 for AWS teams."
+    challenges:
+      - "Zero documentation: each pipeline's behaviour had to be rebuilt from code, data and outputs, then planned before anything moved."
+      - "Running two platforms at once: on-call support and ad-hoc changes on the legacy pipelines while their replacements were built."
+      - "Translating opaque Java UDFs and Pig scripts into equivalent SQL/PySpark for sessionization and query classification."
+      - "Proving parity: reconciliation, schema checks and partition monitoring across 5 timezone variants."
+      - "Mapping legacy event keys to GA4 and resolving discrepancies between data sources."
+    outcomes:
+      - "40+ hourly and daily pipelines running in production on GCP."
+      - "Largest daily session pipeline: ~500 GB in, 140–180M rows out per day, also delivered to AWS."
+      - "Orchestration with retries, backfills and SLA monitoring in place of Oozie."
+    tech: ["BigQuery", "Dataform", "PySpark", "Airflow", "Cloud Composer", "GCS", "Amazon S3", "Terraform"]
+    diagram:
+      - { label: "Legacy Hadoop", sub: "Pig · Hive · UDFs" }
+      - { label: "Cloud Storage", sub: "Partitioned raw" }
+      - { label: "Transform", sub: "Dataform · PySpark", icon: "PySpark" }
+      - { label: "BigQuery", sub: "140–180M rows/day" }
+      - { label: "Amazon S3", sub: "AWS delivery" }
+
+  - id: "cross-cloud"
+    title: "Cross-cloud data delivery: BigQuery to S3 + Glue"
+    context: "Yahoo"
+    problem: "AWS-based teams query with Athena, which can't read BigQuery. Several daily search fact feeds built on GCP had to become queryable in AWS every day, reliably and without long-lived cloud keys."
+    contribution: "Built the daily export → copy → register pipeline end to end, plus a smoke-test DAG that validates credentials and permissions without touching production data."
+    solution: "After Dataform builds each fact partition, Airflow exports it from BigQuery to Cloud Storage as Parquet and writes a completeness marker. An ephemeral Dataproc cluster then runs one Spark copy job per feed, moving the objects to Amazon S3 and registering the partition in a central AWS Glue Data Catalog in a separate account, so Athena sees it immediately. The cluster is always torn down afterwards."
+    challenges:
+      - "Keyless cross-provider auth: GCP workloads exchange short-lived identity certificates for temporary AWS credentials, so no long-lived AWS keys exist anywhere."
+      - "Two independent authorization gates (IAM and Lake Formation) across two AWS accounts. A gap in either surfaces as an empty table, not an error."
+      - "Never blocking BigQuery consumers: feeds are published first and copied after, with a single terminal task so a failed copy can't report success."
+      - "Short AWS-side retention by design, Requester Pays buckets, and copy parallelism tuned per feed size (200–1,000 tasks)."
+    outcomes:
+      - "Daily search fact feeds delivered from GCP into AWS, queryable in Athena."
+      - "No long-lived cloud keys: short-lived, brokered credentials only."
+      - "Safe smoke-test path to validate access before production runs."
+    tech: ["BigQuery", "Dataform", "Airflow", "Cloud Storage", "Parquet", "Dataproc", "Spark", "Amazon S3", "AWS Glue", "Lake Formation", "Athena", "Terraform"]
+    diagram:
+      - { label: "BigQuery", sub: "Fact partitions" }
+      - { label: "Cloud Storage", sub: "Parquet + marker" }
+      - { label: "Dataproc", sub: "Ephemeral Spark copy" }
+      - { label: "Amazon S3", sub: "Requester Pays" }
+      - { label: "Glue Catalog", sub: "Cross-account" }
+      - { label: "Athena", sub: "AWS consumers" }
+
+  - id: "ai-reporting"
+    title: "AI analyst agent for daily search KPIs"
+    context: "Yahoo"
+    problem: "Daily search metrics review was manual, anomalies could go unnoticed until someone looked, and ad-hoc metric questions waited on an analyst."
+    contribution: "Built the agent end to end: tools, guardrails, prompts, Slack integration, deployment and CI. Also contributed to a terminal chatbot and installable plugins for exploring business data."
+    solution: "A Gemini (Vertex AI) tool-calling agent runs as a Cloud Run Job on a Cloud Scheduler trigger. It reads pre-computed, z-scored daily aggregates built by a Dataform/Airflow pipeline, grounds itself in a metric-definitions handbook, and posts a daily narrative with anomaly callouts to Slack and Confluence. The same container runs a Slack Socket Mode service for in-thread Q&A."
+    challenges:
+      - "Never inventing numbers: every figure in a report must trace back to a query result, checked before anything is posted. Arithmetic goes through a calculator tool that only accepts grounded inputs."
+      - "Safe warehouse access: every query is dry-run first and rejected unless it is a read-only SELECT on allow-listed tables, with caps on bytes billed, rows and runtime."
+      - "No public endpoint: Slack Socket Mode keeps the service private under strict org network policy."
+    outcomes:
+      - "Automated daily KPI brief with z-score anomaly callouts."
+      - "On-demand metric Q&A in Slack, answered from live BigQuery data."
+      - "Merges to main build the image and update the Cloud Run job via GitHub Actions."
+    tech: ["Gemini (Vertex AI)", "Cloud Run", "Cloud Scheduler", "BigQuery", "Dataform", "Airflow", "Python", "FastAPI", "Slack API", "Confluence API", "Docker", "GitHub Actions"]
+    diagram:
+      - { label: "Cloud Scheduler", sub: "Daily trigger" }
+      - { label: "Cloud Run", sub: "Agent job" }
+      - { label: "Gemini", sub: "Tool calling" }
+      - { label: "BigQuery", sub: "Z-scored aggregates" }
+      - { label: "Grounding check", sub: "No invented numbers", glyph: "shield" }
+      - { label: "Slack", sub: "Brief + Q&A" }
+
+  - id: "airline-pricing"
+    title: "Event-driven pipelines for airline pricing data"
+    context: "Sabre Corporation"
+    problem: "Airline pricing and booking files needed manual handling before analysts could use them for revenue management."
+    contribution: "Designed and automated the ingestion pipelines and the pre/post-processing quality framework."
+    solution: "Files land in Cloud Storage, Pub/Sub events trigger Cloud Functions that extract, validate, transform and reconcile them, and results load into BigQuery for KPI dashboards and forecasting models."
+    challenges:
+      - "Reusable validation and reconciliation so bad files are caught before they reach analytics."
+    outcomes:
+      - "Manual work reduced by 40%."
+      - "Reporting accuracy improved by 30%."
+    tech: ["Cloud Functions", "Pub/Sub", "GCS", "BigQuery", "Python", "Plotly"]
+    diagram:
+      - { label: "Source files", sub: "Pricing · bookings", glyph: "doc" }
+      - { label: "GCS + Pub/Sub", sub: "Event trigger" }
+      - { label: "Cloud Functions", sub: "Validate · transform" }
+      - { label: "BigQuery", sub: "Analytics" }
+      - { label: "KPIs & models", sub: "Plotly · forecasting", icon: "Plotly" }
+
+# ---------------------------------------------------------------------
+# PERSONAL PROJECTS — public GitHub repositories.
+# ---------------------------------------------------------------------
+projects:
+  - title: "Knee Osteoarthritis Severity Detection"
+    repo: "https://github.com/SkGouseMastanVali/Knee-Osteoarthritis-Severity-Detection-Using-Deep-Learning"
+    image: "img/projects/knee-oa.webp"      # screenshot from the repo's Output_Images
+    description: "Classifies knee X-rays into 5 severity grades. Compared a custom CNN, ResNet101, EfficientNetV2 and ConvNeXtBase on two public datasets (8,200+ and 1,200 images) with preprocessing and augmentation for class imbalance."
+    result: "Published with IEEE (ICNC-FSKD 2024)."
+    tech: ["Python", "Deep learning", "ConvNeXt", "Image processing", "TensorFlow"]
+  - title: "Fake News Detection (English & Bengali)"
+    repo: "https://github.com/SkGouseMastanVali/Fake_News_Detection_Using_Deep_Learning"
+    image: "img/projects/fake-news.webp"
+    description: "NLP pipeline (cleaning, lemmatization, TF-IDF and embeddings, resampling) feeding LSTM, Bi-LSTM, CNN-LSTM and BERT models on WELFake (70k articles) and BanFakeNews."
+    result: "98% accuracy in English, 93% in Bengali."
+    tech: ["Python", "NLP", "Bi-LSTM", "BERT", "Keras", "scikit-learn"]
+  - title: "Cricket Score Prediction"
+    repo: "https://github.com/SkGouseMastanVali/Cricket-Score-Prediction-using-Machine-Learning"
+    image: "img/projects/cricket.webp"
+    description: "Predicts first-innings totals from ball-by-ball data for 3,000+ ODI, T20 and IPL matches using linear and random forest regression."
+    result: ""
+    tech: ["Python", "scikit-learn", "Regression"]
+
+education:
+  - degree: "Master's in Computing and Data Science"
+    school: "Sam Houston State University"
+    logo: "logos/org/shsu.svg"
+    location: "Huntsville, Texas, USA"
+    dates: "Aug 2022 – Dec 2023"
+  - degree: "Bachelor of Technology in Computer Science"
+    school: "Narasaraopeta Engineering College"
+    logo: "logos/org/nec.jpg"
+    location: "Andhra Pradesh, India"
+    dates: "Jul 2017 – Aug 2021"
+
+publications:
+  - title: "A Comparison Study in Detecting Knee Osteoarthritis Severity with Deep Learning"
+    venue: "ICNC-FSKD 2024, Guangzhou, China · IEEE"
+    url: "https://doi.org/10.1109/ICNC-FSKD64080.2024.10702300"
+    logo: "IEEE"
+
+certifications:            # from LinkedIn; `logo` is a name from `icons:`
+  - name: "Google Data Analytics Professional Certificate"
+    issuer: "Google · Coursera"
+    date: "Jan 2025"
+    url: "https://www.coursera.org/account/accomplishments/specialization/WCPDK1RU878V"
+    logo: "Google"
+  - name: "Databases for Developers: Foundations"
+    issuer: "Oracle"
+    date: "Mar 2021"
+    url: ""
+    logo: "Oracle"
+  - name: "AI for Everyone"
+    issuer: "DeepLearning.AI · Coursera"
+    date: "May 2020"
+    url: "https://www.coursera.org/account/accomplishments/records/MPMD5RRM7N8U"
+    logo: "Coursera"
+
+# ---------------------------------------------------------------------
+# ICONS — maps a tool name (as written anywhere above) to a file in
+# static/logos/tech/. Matching ignores upper/lower case. Tools without
+# their own logo use a drawn symbol: "glyph:<name>" (see build.py _ICONS).
+# To add a tool: drop its SVG in static/logos/tech/ and add a line here.
+# ---------------------------------------------------------------------
+icons:
+  python: python
+  pyspark: apachespark
+  spark: apachespark
+  apache spark (pyspark): apachespark
+  java: java
+  javascript: javascript
+  shell: bash
+  r: r
+  hiveql: apachehive
+  hive: apachehive
+  pl/sql: oracle
+  t-sql: microsoftsqlserver
+  dbt: dbt
+  informatica powercenter: informatica
+  informatica: informatica
+  google cloud: googlecloud
+  bigquery: gcp-bigquery
+  gcs: gcp-cloud-storage
+  cloud storage: gcp-cloud-storage
+  dataproc: gcp-dataproc
+  dataform: "glyph:layers"
+  cloud functions: gcp-cloud-functions
+  pub/sub: gcp-pubsub
+  gcs + pub/sub: gcp-pubsub
+  cloud run: gcp-cloud-run
+  cloud run agent: gcp-cloud-run
+  cloud run services: gcp-cloud-run
+  composer: gcp-cloud-composer
+  cloud composer: gcp-cloud-composer
+  workflows: gcp-workflows
+  cloud workflows: gcp-workflows
+  google cloud workflows: gcp-workflows
+  alloydb: gcp-alloydb
+  aws: amazonwebservices
+  s3: aws-s3
+  amazon s3: aws-s3
+  glue: aws-glue
+  aws glue: aws-glue
+  glue catalog: aws-glue
+  redshift: aws-redshift
+  amazon redshift: aws-redshift
+  lambda: aws-lambda
+  aws lambda: aws-lambda
+  emr: aws-emr
+  athena: aws-athena
+  step functions: aws-step-functions
+  aws step functions: aws-step-functions
+  sqs: aws-sqs
+  azure: azure
+  data factory: azure-data-factory
+  azure data factory: azure-data-factory
+  databricks: databricks
+  azure databricks: databricks
+  adls gen2: azure-adls
+  synapse analytics: azure-synapse
+  azure synapse: azure-synapse
+  functions: azure-functions
+  blob storage: azure-blob
+  service bus: azure-service-bus
+  hadoop: hadoop
+  legacy hadoop: hadoop
+  hdfs: hadoop
+  kafka: apachekafka
+  snowflake: snowflake
+  airflow: apacheairflow
+  apache airflow: apacheairflow
+  postgresql: postgresql
+  oracle: oracle
+  microsoft sql server: microsoftsqlserver
+  sql server: microsoftsqlserver
+  terraform: terraform
+  github actions: githubactions
+  docker: docker
+  kubernetes: kubernetes
+  git: git
+  bazel: bazel
+  datadog: datadog
+  pytest: pytest
+  fastapi: fastapi
+  plotly: plotly
+  tableau: tableau
+  matplotlib: matplotlib
+  # added: every remaining tool / concept gets a logo or a drawn symbol (glyph:<name>)
+  sql: "glyph:database"
+  etl / elt design: "glyph:flow"
+  data modeling: "glyph:model"
+  data quality & reconciliation: "glyph:shield"
+  dataform assertions: "glyph:shield"
+  bigquery udfs: "glyph:function"
+  hyperloglog sketches: "glyph:sketch"
+  web data extraction: "glyph:globe"
+  parquet: apacheparquet
+  avro: "glyph:columns"
+  star schema: "glyph:star"
+  partitioning: "glyph:grid"
+  oozie (migration): "glyph:orchestrate"
+  backfills & slas: "glyph:clock"
+  ibm db2: ibm-db2
+  ibm as400 (iseries): "glyph:server"
+  db2: ibm-db2
+  iam: gcp-identity-and-access-management
+  workload identity federation (oidc): gcp-workload-identity-pool
+  multi-cloud data transfer: "glyph:transfer"
+  rest apis: "glyph:api"
+  asyncio / aiohttp: aiohttp
+  microservices: "glyph:cubes"
+  observability & alerting: "glyph:bell"
+  vertex ai: gcp-vertexai
+  cloud scheduler: gcp-cloud-scheduler
+  cloud build: gcp-cloud-build
+  data transfer service: gcp-data-transfer
+  lake formation: aws-lake-formation
+  gemini: googlegemini
+  gemini (vertex ai): googlegemini
+  llm agents & tool calling: googlegemini
+  ai agents for reporting: "glyph:ai"
+  machine learning & nlp: "glyph:ai"
+  regression / forecasting: "glyph:trend"
+  regression models: "glyph:trend"
+  regression: "glyph:trend"
+  ga4: googleanalytics
+  power bi: powerbi
+  slack: slack
+  slack api: slack
+  confluence api: confluence
+  data ingestion: "glyph:flow"
+  data validation: "glyph:shield"
+  deep learning: "glyph:ai"
+  convnext: "glyph:image"
+  image processing: "glyph:image"
+  nlp: "glyph:chat"
+  bi-lstm: keras
+  bert: "glyph:ai"
+  keras: keras
+  tensorflow: tensorflow
+  scikit-learn: scikitlearn
+  google: google
+  coursera: coursera
+  ieee: ieee
+
+  etl: "glyph:flow"
+  # added: commerce stack, engineering practices, contact
+  redis: redis
+  redis task queues: redis
+  gke: gcp-google-kubernetes-engine
+  helm: helm
+  pydantic: pydantic
+  json-ld / html parsing: "glyph:code"
+  agile / scrum: "glyph:orchestrate"
+  jira: jira
+  linear: linear
+  confluence: confluence
+  git & github: github
+  code review: "glyph:check"
+  ci/cd: githubactions
+  unit & fixture testing: pytest
+  design docs & architecture: "glyph:doc"
+  on-call & incident response: "glyph:bell"
+  runbooks & handover docs: "glyph:doc"
+  gmail: gmail
+  linkedin: linkedin
+  github: github
