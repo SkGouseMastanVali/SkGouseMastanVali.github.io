@@ -229,7 +229,7 @@ skills:
   - category: "Analytics & AI Integration"
     tier: supporting
     icon: ai
-    items: ["Power BI", "Tableau", "Plotly", "GA4", "Regression / forecasting", "Machine learning & NLP", "Data science (pandas · scikit-learn)", "Gemini (Vertex AI)", "LLM agents & tool calling", "MCP"]
+    items: ["Power BI", "Tableau", "Plotly", "GA4", "Regression / forecasting", "Machine learning & NLP", "Data science (EDA, Pandas, Statistics)", "Gemini (Vertex AI)", "LLM agents & tool calling", "MCP"]
   - category: "Engineering Practices"
     tier: supporting
     icon: grid
@@ -541,7 +541,7 @@ icons:
   keras: keras
   tensorflow: tensorflow
   scikit-learn: scikitlearn
-  data science (pandas · scikit-learn): scikitlearn
+  data science (eda, pandas, statistics): pandas
   google: google
   coursera: coursera
   ieee: ieee

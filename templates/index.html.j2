@@ -35,7 +35,7 @@
   <meta name="keywords" content="{{ site.keywords }}">
   <meta name="author" content="{{ p.name }}">
   <link rel="canonical" href="{{ site.url }}">
-  <meta name="theme-color" content="#0a1120">
+  <meta name="theme-color" content="#0a101d">
 
   <!-- Open Graph / LinkedIn preview -->
   <meta property="og:type" content="profile">
@@ -145,7 +145,7 @@
   <div class="container">
     <header class="section-head reveal">
       <p class="kicker">01 · Professional summary</p>
-      <h2 id="summary-title">Reliable data platforms, end to end</h2>
+      <h2 id="summary-title">From Raw Data to Real Impact</h2>
     </header>
     <div class="summary-text reveal">
       {%- for para in summary.paragraphs %}<p>{{ para }}</p>{% endfor %}
@@ -323,7 +323,7 @@
   <div class="container">
     <header class="section-head reveal">
       <p class="kicker">05 · Personal projects</p>
-      <h2 id="projects-title">From my public GitHub</h2>
+      <h2 id="projects-title">Selected GitHub Projects</h2>
     </header>
     <div class="projects-grid">
       {%- for pr in projects %}
@@ -415,9 +415,9 @@
     <h2 id="contact-title">Let's build something meaningful</h2>
     <p class="section-lead">Open to Data Engineer, Senior Data Engineer, Cloud Data Engineer, Data Platform and Analytics Engineer roles.</p>
     <ul class="contact-cards" aria-label="Contact">
-      <li><a class="contact-card" href="mailto:{{ p.email }}"><span class="logo-tile">{{ media(tech_icon('gmail'), 24) }}</span><span class="cc-text"><span class="label">Email</span><span class="cc-value">{{ p.email }}</span></span></a></li>
-      <li><a class="contact-card" href="{{ p.linkedin }}" target="_blank" rel="noopener me"><span class="logo-tile">{{ media(tech_icon('linkedin'), 24) }}</span><span class="cc-text"><span class="label">LinkedIn</span><span class="cc-value">Connect on LinkedIn</span></span></a></li>
-      <li><a class="contact-card" href="{{ p.github }}" target="_blank" rel="noopener me"><span class="logo-tile">{{ media(tech_icon('github'), 24) }}</span><span class="cc-text"><span class="label">GitHub</span><span class="cc-value">{{ p.github.rstrip('/').split('/')[-1] }}</span></span></a></li>
+      <li><a class="contact-card" href="mailto:{{ p.email }}"><span class="logo-tile">{{ media(tech_icon('gmail'), 24) }}</span><span class="cc-value">Contact me</span><span class="sr-only"> by email</span></a></li>
+      <li><a class="contact-card" href="{{ p.linkedin }}" target="_blank" rel="noopener me"><span class="logo-tile">{{ media(tech_icon('linkedin'), 24) }}</span><span class="cc-value">LinkedIn</span></a></li>
+      <li><a class="contact-card" href="{{ p.github }}" target="_blank" rel="noopener me"><span class="logo-tile">{{ media(tech_icon('github'), 24) }}</span><span class="cc-value">GitHub</span></a></li>
     </ul>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download resume</a>
