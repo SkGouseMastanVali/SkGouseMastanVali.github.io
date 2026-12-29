@@ -88,7 +88,7 @@ summary:
 # ---------------------------------------------------------------------
 # EXPERIENCE — newest first. `type` (Employer / Contract) is for your own
 # records and is not displayed. For several titles at one company, use
-# `roles:` as in the Yahoo entry.
+# `roles:` as in the first entry below.
 # ---------------------------------------------------------------------
 experience:
   - company: "Yahoo"
