@@ -119,16 +119,12 @@
     <p class="hero-role-line"><span class="hero-role" aria-hidden="true">{{ p.title }}</span><span class="hero-loc">{{ icon('pin') }}{{ p.location }}</span></p>
     <p class="hero-tagline">{{ p.tagline }}</p>
     <p class="hero-intro">{{ p.intro }}</p>
-    <ul class="capabilities" aria-label="Core expertise">
+    <ul class="chips hero-chips" aria-label="Core expertise">
       {%- for e in p.expertise %}<li>{{ e }}</li>{% endfor %}
     </ul>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
-      <a class="btn btn-secondary" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download PDF</a>
-      <span class="hero-social">
-        <a class="text-link" href="{{ p.linkedin }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('linkedin') }}" alt="" width="16" height="16"></span><span>LinkedIn</span></a>
-        <a class="text-link" href="{{ p.github }}" target="_blank" rel="noopener me"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('github') }}" alt="" width="16" height="16"></span><span>GitHub</span></a>
-      </span>
+      <a class="btn btn-primary" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download resume</a>
+      <a class="btn btn-secondary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
     </div>
   </div>
 </section>
@@ -416,23 +412,18 @@
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="container contact-inner reveal">
     <p class="kicker">07 · Resume & contact</p>
-    <h2 id="contact-title">Let's talk data platforms</h2>
+    <h2 id="contact-title">Let's build something meaningful</h2>
     <p class="section-lead">Open to Data Engineer, Senior Data Engineer, Cloud Data Engineer, Data Platform and Analytics Engineer roles.</p>
+    <ul class="contact-cards" aria-label="Contact">
+      <li><a class="contact-card" href="mailto:{{ p.email }}"><span class="logo-tile">{{ media(tech_icon('gmail'), 24) }}</span><span class="cc-text"><span class="label">Email</span><span class="cc-value">{{ p.email }}</span></span></a></li>
+      <li><a class="contact-card" href="{{ p.linkedin }}" target="_blank" rel="noopener me"><span class="logo-tile">{{ media(tech_icon('linkedin'), 24) }}</span><span class="cc-text"><span class="label">LinkedIn</span><span class="cc-value">Connect on LinkedIn</span></span></a></li>
+      <li><a class="contact-card" href="{{ p.github }}" target="_blank" rel="noopener me"><span class="logo-tile">{{ media(tech_icon('github'), 24) }}</span><span class="cc-text"><span class="label">GitHub</span><span class="cc-value">{{ p.github.rstrip('/').split('/')[-1] }}</span></span></a></li>
+    </ul>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="mailto:{{ p.email }}">{{ icon('mail') }}Email me</a>
+      <a class="btn btn-primary" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download resume</a>
       <a class="btn btn-secondary" href="{{ p.resume_pdf }}" target="_blank" rel="noopener">{{ icon('doc') }}View resume</a>
-      <a class="btn btn-secondary" href="{{ p.resume_pdf }}" download>{{ icon('download') }}Download PDF</a>
     </div>
-    <ul class="contact-list">
-      <li><a href="mailto:{{ p.email }}"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('gmail') }}" alt="" width="18" height="18"></span><span>{{ p.email }}</span></a></li>
-      <li><a href="{{ p.linkedin }}" target="_blank" rel="noopener"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('linkedin') }}" alt="" width="18" height="18"></span><span>LinkedIn</span></a></li>
-      <li><a href="{{ p.github }}" target="_blank" rel="noopener"><span class="logo-tile logo-tile-sm"><img src="{{ tech_icon('github') }}" alt="" width="18" height="18"></span><span>GitHub</span></a></li>
-      <li><span class="contact-static">{{ icon('pin') }}<span>{{ p.location }}</span></span></li>
-    </ul>
-    <p class="label contact-orgs-label">Experience across</p>
-    <ul class="contact-orgs" aria-label="Companies I have worked with">
-      {%- for e in experience %}<li title="{{ e.company }}">{{ org_logo(e.logo, e.company, 'org-logo org-logo-dark' if e.get('logo_dark') else 'org-logo') }}</li>{% endfor %}
-    </ul>
+    <p class="contact-loc">{{ icon('pin') }}{{ p.location }}</p>
   </div>
 </section>
 
@@ -442,7 +433,6 @@
   <div class="container footer-inner">
     <p>© {{ year }} {{ p.name }}</p>
     <p class="credits">Logos are trademarks of their owners. Tech icons: <a href="https://devicon.dev" target="_blank" rel="noopener">Devicon</a> (MIT) and <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0), <a href="https://github.com/gilbarbara/logos" target="_blank" rel="noopener">SVG Logos</a> (CC0), Google Cloud and IBM Carbon icons (Apache 2.0). AWS and Azure service icons from the official AWS and Microsoft architecture icon sets. NEC logo by Educationhouse, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
-    <p><a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
 

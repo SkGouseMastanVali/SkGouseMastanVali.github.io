@@ -229,7 +229,7 @@ skills:
   - category: "Analytics & AI Integration"
     tier: supporting
     icon: ai
-    items: ["Power BI", "Tableau", "Plotly", "GA4", "Regression / forecasting", "Machine learning & NLP", "Gemini (Vertex AI)", "LLM agents & tool calling", "MCP (Model Context Protocol)"]
+    items: ["Power BI", "Tableau", "Plotly", "GA4", "Regression / forecasting", "Machine learning & NLP", "Data science (pandas · scikit-learn)", "Gemini (Vertex AI)", "LLM agents & tool calling", "MCP"]
   - category: "Engineering Practices"
     tier: supporting
     icon: grid
@@ -541,6 +541,7 @@ icons:
   keras: keras
   tensorflow: tensorflow
   scikit-learn: scikitlearn
+  data science (pandas · scikit-learn): scikitlearn
   google: google
   coursera: coursera
   ieee: ieee
@@ -564,7 +565,7 @@ icons:
   linkedin: linkedin
   github: github
   oozie: "glyph:orchestrate"
-  mcp (model context protocol): mcp
+  mcp: mcp
   pandas: pandas
   numpy: numpy
   medallion architecture: "glyph:layers"

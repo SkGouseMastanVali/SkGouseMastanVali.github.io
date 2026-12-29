@@ -119,9 +119,6 @@ strong.num { color: var(--text); font-weight: 650; }
 .btn-primary:hover { background: var(--accent-strong); }
 .btn-secondary { color: var(--text); border-color: var(--line-strong); background: transparent; }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent-strong); }
-.text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: var(--text-2); font-weight: 500; font-size: 15px; }
-.text-link:hover { color: var(--text); text-decoration: none; }
-.text-link:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Chips & badges ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
@@ -163,20 +160,10 @@ strong.num { color: var(--text); font-weight: 650; }
 .hero-loc { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 500 var(--fs-xs) var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .hero-loc .icon { width: 14px; height: 14px; color: var(--muted); }
 .hero-tagline { margin: var(--s5) 0 0; font-size: var(--fs-lg); color: var(--text); font-weight: 500; }
+.hero-chips { margin: var(--s6) 0 var(--s7); max-width: 820px; }
+.hero-chips li { font-size: var(--fs-sm); padding: 6px 12px; color: var(--text-2); }
 .hero-intro { color: var(--text-2); font-size: var(--fs-md); margin: var(--s3) 0 0; line-height: 1.7; }
-.capabilities {
-  list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
-  margin: var(--s6) 0 var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; max-width: 780px; background: var(--bg);
-}
-.capabilities li {
-  display: flex; align-items: center; gap: 10px; padding: 11px 14px; font-size: var(--fs-sm); font-weight: 500; color: var(--text-2);
-  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .012);
-}
-.capabilities li:nth-child(3n) { border-right: 0; }
-.capabilities li:nth-last-child(-n+3) { border-bottom: 0; }
-.capabilities li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); opacity: .85; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
-.hero-social { display: inline-flex; gap: var(--s2); margin-left: var(--s2); padding-left: var(--s4); border-left: 1px solid var(--line); }
 
 /* ---------- Tool strip ---------- */
 .stack-band { border-bottom: 1px solid var(--line); padding: var(--s6) 0 var(--s7); }
@@ -385,21 +372,24 @@ details.case-more[open] .more-close { display: inline; }
 
 /* ---------- Contact ---------- */
 .contact { text-align: center; }
-.contact-inner { max-width: 760px; }
+.contact-inner { max-width: 880px; }
 .contact .kicker { justify-content: center; }
 .contact .kicker::before { content: ""; width: 36px; height: 1px; background: var(--accent-line); }
 .contact h2 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.025em; }
 .contact .section-lead { margin-bottom: var(--s7); }
 .contact .hero-actions { justify-content: center; }
-.contact-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s6); }
-.contact-list a, .contact-static {
-  display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: var(--r-sm);
-  border: 1px solid var(--line); color: var(--text-2); font-weight: 500; font-size: 15px; transition: border-color .15s, color .15s;
+.contact-cards { list-style: none; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); margin: 0 0 var(--s6); text-align: left; }
+.contact-card {
+  display: flex; align-items: center; gap: var(--s3); height: 100%; padding: var(--s4); border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--line); color: var(--text); transition: border-color .15s, transform .15s;
 }
-.contact-list a:hover { border-color: var(--line-strong); color: var(--text); text-decoration: none; }
-.contact-static .icon { color: var(--muted); width: 16px; height: 16px; }
-.contact-orgs-label { margin: var(--s9) 0 var(--s3); }
-.contact-orgs { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+.contact-card:hover { border-color: var(--accent-line); text-decoration: none; transform: translateY(-1px); }
+.contact-card .label { margin: 0 0 2px; }
+.cc-text { display: flex; flex-direction: column; min-width: 0; }
+.cc-value { font-weight: 500; font-size: 15px; overflow-wrap: break-word; }
+.contact-card:hover .cc-value { color: var(--accent-strong); }
+.contact-loc { display: inline-flex; align-items: center; gap: 6px; margin: var(--s6) 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.contact-loc .icon { width: 15px; height: 15px; }
 
 /* ---------- Footer & back to top ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: var(--s6) 0; color: var(--muted); font-size: var(--fs-sm); }
@@ -484,12 +474,7 @@ details.case-more[open] .more-close { display: inline; }
   .nav-links .nav-cta { margin: 8px 0 0; text-align: center; }
 }
 @media (max-width: 700px) {
-  .capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .capabilities li:nth-child(3n) { border-right: 1px solid var(--line); }
-  .capabilities li:nth-child(2n) { border-right: 0; }
-  .capabilities li:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
-  .capabilities li:last-child { grid-column: 1 / -1; border-bottom: 0; }
-  .skills-core, .projects-grid, .case-body { grid-template-columns: 1fr; }
+  .skills-core, .projects-grid, .case-body, .contact-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   :root { --s10: 60px; }
@@ -497,7 +482,6 @@ details.case-more[open] .more-close { display: inline; }
   .hero { padding: var(--s9) 0 var(--s9); }
   .hero-graph { opacity: .25; }
   .hero-actions .btn { flex: 1 1 auto; }
-  .hero-social { margin-left: 0; padding-left: 0; border-left: 0; width: 100%; justify-content: center; }
   .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi, .kpi-feature, .kpi-group { grid-column: span 1; }
   .kpi-feature, .kpi-group, .impact > :last-child { grid-column: 1 / -1; }
