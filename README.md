@@ -74,7 +74,7 @@ Remember to change the previous job's `end:` from `"Present"`.
 
 **New title at the same company** (promotion or title change): don't add a second
 company entry. Add a role at the top of that company's `roles:` list instead, and
-the site shows both titles under one company. See the Yahoo entry for the format.
+the site shows both titles under one company. See the first entry under `experience:` in `content/profile.yaml` for the format.
 
 ### Add a personal GitHub project
 
@@ -138,9 +138,8 @@ If a link is broken, the build fails and the live site is left unchanged.
 
 ## One-time deployment (free)
 
-> Use your **personal** GitHub account (`SkGouseMastanVali`), not your work account.
-> Your work laptop's `gh` CLI is logged in as a Yahoo-managed account. Don't push
-> this repo with it.
+> Publish from your personal GitHub account (`SkGouseMastanVali`). If `gh` holds more
+> than one account, check which is active with `gh auth status` before pushing.
 
 1. **Create the repository.** Signed in to github.com as `SkGouseMastanVali`, create a
    new **public** repository named exactly **`SkGouseMastanVali.github.io`**.
