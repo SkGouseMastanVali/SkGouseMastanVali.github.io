@@ -192,7 +192,7 @@ skills:
     items: ["IAM", "Workload Identity Federation (OIDC)", "Multi-cloud data transfer"]
   - category: "Data Engineering & ETL/ELT"
     icon: flow
-    items: ["ETL / ELT design", "Data modeling", "Medallion architecture", "Data quality & reconciliation", "Dataform", "dbt", "Informatica PowerCenter", "HyperLogLog sketches", "Web data extraction"]
+    items: ["dbt", "Dataform", "Informatica PowerCenter", "Data modeling", "ETL / ELT design", "Medallion architecture", "Data quality & reconciliation", "HLL sketches", "Web scraping"]
   - category: "Data Warehousing"
     icon: warehouse
     items: ["BigQuery", "Snowflake", "Amazon Redshift", "Azure Synapse", "Star schema", "Partitioning"]
@@ -545,3 +545,5 @@ icons:
   pandas: pandas
   numpy: numpy
   medallion architecture: "glyph:layers"
+  hll sketches: "glyph:sketch"
+  web scraping: "glyph:globe"
