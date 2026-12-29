@@ -78,7 +78,11 @@ ul { margin: 0; padding: 0; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 13px var(--mono); color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 20px; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(34, 211, 238, .18); }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); font-weight: 700; letter-spacing: -0.03em; }
-.hero-tagline { margin-top: 14px; font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: var(--text); opacity: .92; font-weight: 500; }
+.hero-role {
+  margin-top: 6px; font-size: clamp(1.6rem, 3.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
+  background: linear-gradient(90deg, #22d3ee, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-tagline { margin-top: 12px; font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: var(--text); opacity: .92; font-weight: 500; }
 .hero-intro { color: var(--muted); font-size: 1.06rem; max-width: 640px; margin-top: 14px; }
 .hero-chips { margin: 24px 0 32px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }

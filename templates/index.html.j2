@@ -115,8 +115,9 @@
     </svg>
   </div>
   <div class="container hero-inner">
-    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ p.title }} · {{ p.location }}</p>
-    <h1 id="hero-title">{{ p.name }}</h1>
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ p.location }}</p>
+    <h1 id="hero-title">{{ p.name }}<span class="sr-only">, {{ p.title }}</span></h1>
+    <p class="hero-role" aria-hidden="true">{{ p.title }}</p>
     <p class="hero-tagline">{{ p.tagline }}</p>
     <p class="hero-intro">{{ p.intro }}</p>
     <ul class="chips hero-chips" aria-label="Core expertise">

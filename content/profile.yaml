@@ -28,10 +28,11 @@ person:
   resume_pdf: "resume/Gouse_Shaik_Data_Engineer_Resume.pdf"
   # Shown in the hero. Keep it to 2 sentences.
   intro: >-
-    I design, build and run data platforms: batch and event-driven pipelines,
-    warehouses and cross-cloud delivery, with the quality checks and automation
-    that keep them reliable. Currently a Senior Software Development Engineer at
-    Yahoo, building the product data pipelines behind its commerce catalog.
+    I build the data plumbing nobody notices until it breaks, and make sure it
+    doesn't: end-to-end ETL/ELT pipelines, orchestration, reliable cross-cloud
+    delivery, and AI agents and chatbots on top so teams can simply ask their
+    data. Currently a Senior Software Development Engineer at Yahoo, building
+    the product data pipelines behind its commerce catalog.
   expertise:            # hero chips — the first things a recruiter sees
     - "Batch & event-driven pipelines"
     - "PySpark · SQL · Databricks"
@@ -82,14 +83,12 @@ experience:
       - role: "Senior Software Development Engineer"
         start: "Oct 2026"
         end: "Present"
-        summary: "Commerce Engineering: retailer product data extraction and quality for the next-generation commerce catalog."
+        summary: "Commerce Engineering: product data ingestion and quality for the next-generation commerce catalog."
         points:
-          - "Extended Yahoo's product data service to 30+ US and Canadian retailers, extracting variant-level price, stock, GTIN, specifications and images from structured page data and retailer APIs."
-          - "Delivered Canadian parity for 16 retail storefronts: locale-aware links, CAD pricing and French-language product pages."
-          - "Building a shared Shopify product handler with per-store profiles, so a new Shopify retailer becomes configuration instead of new code."
-          - "Fixed production data-accuracy issues: prices and stock bound to the wrong variant, sale vs list price, discontinued-product detection and redirected product links."
-          - "Restored extraction for retailers that blocked page requests by moving to their app APIs and browser-rendered fetches."
-          - "Refactored and fixture-tested 14 retailer extractors on a FastAPI service with Redis-backed workers, PostgreSQL and Kubernetes; 60+ merged pull requests through code review."
+          - "Build and maintain the product data ingestion pipelines behind Yahoo's next-generation commerce catalog, covering 100+ US and Canadian stores."
+          - "Extract and normalize variant-level price, stock, GTIN and product attributes from structured page data and source APIs into one consistent PostgreSQL data model."
+          - "Building configuration-driven ingestion for platform-based stores such as Shopify, so onboarding a new source is a config change instead of new code."
+          - "Own data quality in production: fixture-backed tests, price, stock and variant accuracy checks, and fixes for silent errors such as discontinued products and redirects."
       - role: "Data Engineer (SDE II)"
         start: "Aug 2025"
         end: "Sep 2026"
@@ -104,7 +103,7 @@ experience:
           - "Validated migration accuracy across 5 timezone variants with reconciliation, schema checks and partition monitoring; mapped legacy event keys to GA4."
           - "Built a Gemini-based analyst agent on Cloud Run that writes the daily KPI brief with z-score anomaly callouts and answers metric questions in Slack, grounded in live BigQuery data."
           - "Managed infrastructure with Terraform, automated testing and deployment through GitHub Actions, and wrote the handover architecture docs and operations playbook."
-    tech: ["Python", "SQL", "BigQuery", "Dataform", "PySpark", "Airflow", "Cloud Composer", "GCS", "Amazon S3", "AWS Glue", "Cloud Run", "FastAPI", "PostgreSQL", "Redis", "Kubernetes", "Terraform", "GitHub Actions"]
+    tech: ["Python", "SQL", "BigQuery", "Dataform", "PySpark", "Airflow", "Cloud Composer", "GCS", "Amazon S3", "AWS Glue", "Cloud Run", "FastAPI", "PostgreSQL", "Kubernetes", "Terraform", "GitHub Actions"]
 
   - company: "Sabre Corporation"
     logo: "logos/org/sabre.svg"
@@ -199,13 +198,13 @@ skills:
     items: ["Apache Airflow", "Cloud Composer", "Google Cloud Workflows", "AWS Step Functions", "Azure Data Factory", "Oozie (migration)", "Backfills & SLAs"]
   - category: "Databases"
     icon: database
-    items: ["PostgreSQL", "Oracle", "Microsoft SQL Server", "AlloyDB", "IBM DB2", "Redis"]
+    items: ["PostgreSQL", "Oracle", "Microsoft SQL Server", "AlloyDB", "IBM DB2"]
   - category: "Infrastructure & CI/CD"
     icon: infra
     items: ["Terraform", "GitHub Actions", "Cloud Build", "Docker", "Kubernetes", "GKE", "Helm", "Git", "Bazel", "Datadog", "Pytest", "Observability & alerting"]
   - category: "Backend Services & APIs"
     icon: api
-    items: ["FastAPI", "Pydantic", "REST APIs", "asyncio / aiohttp", "Microservices", "Redis task queues", "Cloud Run services", "Slack API", "Confluence API"]
+    items: ["FastAPI", "Pydantic", "REST APIs", "asyncio / aiohttp", "Microservices", "Cloud Run services", "Slack API", "Confluence API"]
   - category: "Analytics & AI Integration"
     icon: ai
     items: ["Gemini (Vertex AI)", "LLM agents & tool calling", "AI agents for reporting", "Machine learning & NLP", "Regression / forecasting", "GA4", "Power BI", "Tableau", "Plotly"]
@@ -224,25 +223,25 @@ skills:
 # ---------------------------------------------------------------------
 case_studies:
   - id: "product-data"
-    title: "Retailer product data for a commerce catalog"
+    title: "Product data ingestion for a commerce catalog"
     context: "Yahoo"
-    problem: "A commerce catalog is only as good as its product data: accurate, variant-level price, stock and details from dozens of retailers whose pages, APIs, locales and bot defenses keep changing."
-    contribution: "Extended the product data service to 30+ US and Canadian retailers, fixed production accuracy bugs, refactored and test-covered 14 extractors, and am building a shared Shopify handler with per-store profiles."
-    solution: "A FastAPI service receives product links; a queue manager skips fresh records and hands the rest to Redis-backed workers. Per-retailer extractors read structured page data (JSON-LD, embedded state), retailer APIs or rendered pages, normalize everything to one variant model and store it in PostgreSQL. Shared handlers cover whole platforms such as Shopify, with store-specific behaviour kept in profiles."
+    problem: "A commerce catalog is only as good as its data: fresh, accurate, variant-level price, stock and product details from 100+ stores, each with its own page format, APIs and locales, all changing without notice."
+    contribution: "Build and maintain the ingestion, normalization and validation layer: onboarding US and Canadian sources, configuration-driven ingestion for platform-based stores, and data quality in production."
+    solution: "Product links arrive through an API; a scheduler skips records that are still fresh and sends the rest to background workers. Source-specific extractors read structured page data (JSON-LD, embedded state) or source APIs, normalize everything to one variant-level schema and load it into PostgreSQL. Platform-based stores share one ingestion path, with per-store behaviour kept in configuration."
     challenges:
-      - "Variant correctness: the price and stock returned must belong to the exact colour and size in the link, not the page default."
-      - "Regional parity: Canadian storefronts need locale-aware URLs, CAD prices and French-language pages handled the same as US ones."
-      - "Sites change or block requests without notice, so extractors are backed by fixture tests from real pages."
+      - "Variant correctness: price and stock must belong to the exact colour and size requested, not the page default."
+      - "One schema across regions: Canadian sources bring locale-specific links, CAD prices and French-language pages."
+      - "Silent schema drift: sources change without notice, so every extractor is backed by fixture tests from real pages."
     outcomes:
-      - "30+ retailers supported, including 16 Canadian storefronts."
-      - "60+ merged pull requests through code review, each with fixture-backed tests."
-      - "Fewer silent errors: discontinued products, redirects and sale prices handled explicitly."
-    tech: ["Python", "FastAPI", "Pydantic", "Redis", "PostgreSQL", "Kubernetes", "Helm", "Docker", "Pytest", "Datadog", "JSON-LD / HTML parsing"]
+      - "100+ US and Canadian stores ingested into one consistent data model."
+      - "Platform-based stores share a single ingestion path with per-store configuration."
+      - "Fewer silent data errors: discontinued products, redirects and sale prices handled explicitly."
+    tech: ["Python", "FastAPI", "Pydantic", "PostgreSQL", "Kubernetes", "Helm", "Docker", "Pytest", "Datadog", "JSON-LD / HTML parsing"]
     diagram:
-      - { label: "Product links", sub: "US · Canada", glyph: "globe" }
-      - { label: "Queue manager", sub: "Skip fresh records", icon: "Redis" }
-      - { label: "FastAPI", sub: "Product service" }
-      - { label: "Extractors", sub: "JSON-LD · APIs", glyph: "code" }
+      - { label: "Sources", sub: "100+ stores", glyph: "globe" }
+      - { label: "Scheduler", sub: "Skip fresh records", glyph: "clock" }
+      - { label: "Extract", sub: "JSON-LD · APIs", glyph: "code" }
+      - { label: "Normalize", sub: "One variant schema", glyph: "shield" }
       - { label: "PostgreSQL", sub: "Variant model" }
       - { label: "Catalog", sub: "Price · stock · GTIN", glyph: "grid" }
 
@@ -543,8 +542,6 @@ icons:
 
   etl: "glyph:flow"
   # added: commerce stack, engineering practices, contact
-  redis: redis
-  redis task queues: redis
   gke: gcp-google-kubernetes-engine
   helm: helm
   pydantic: pydantic
