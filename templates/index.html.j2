@@ -115,9 +115,8 @@
     </svg>
   </div>
   <div class="container hero-inner">
-    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ p.location }}</p>
     <h1 id="hero-title">{{ p.name }}<span class="sr-only">, {{ p.title }}</span></h1>
-    <p class="hero-role" aria-hidden="true">{{ p.title }}</p>
+    <p class="hero-role-line"><span class="hero-role" aria-hidden="true">{{ p.title }}</span><span class="hero-loc">{{ icon('pin') }}{{ p.location }}</span></p>
     <p class="hero-tagline">{{ p.tagline }}</p>
     <p class="hero-intro">{{ p.intro }}</p>
     <ul class="chips hero-chips" aria-label="Core expertise">
@@ -156,7 +155,7 @@
       </div>
       <dl class="stats reveal">
         {%- for h in summary.highlights %}
-        <div class="stat"><dt>{{ h.label }}</dt><dd>{{ h.value }}</dd></div>
+        <div class="stat"><dt>{{ h.label }}{% if h.get('note') %}<span class="stat-note">{{ h.note }}</span>{% endif %}</dt><dd>{{ h.value }}</dd></div>
         {%- endfor %}
       </dl>
     </div>

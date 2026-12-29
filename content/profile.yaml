@@ -28,19 +28,21 @@ person:
   resume_pdf: "resume/Gouse_Shaik_Data_Engineer_Resume.pdf"
   # Shown in the hero. Keep it to 2 sentences.
   intro: >-
-    I build the data plumbing nobody notices until it breaks, and make sure it
-    doesn't: end-to-end ETL/ELT pipelines, orchestration, reliable cross-cloud
-    delivery, and AI agents and chatbots on top so teams can simply ask their
-    data. Currently a Senior Software Development Engineer at Yahoo, building
-    the product data pipelines behind its commerce catalog.
+    I build data systems that help businesses turn raw data into reliable,
+    actionable information. I design and develop scalable data pipelines,
+    automate workflows, and build AI solutions that help teams make better use
+    of their data. Currently, I work as a Senior Software Development Engineer
+    at Yahoo, building the data pipelines that power its commerce data platform.
   expertise:            # hero chips — the first things a recruiter sees
-    - "Batch & event-driven pipelines"
-    - "PySpark · SQL · Databricks"
-    - "Hadoop-to-cloud migration"
-    - "Airflow orchestration"
+    - "ETL / ELT Pipelines"
+    - "Distributed Data Processing"
+    - "Batch & Event-Driven Processing"
+    - "Data Warehousing & Modeling"
     - "Multi-cloud: GCP · AWS · Azure"
-    - "Data quality & reconciliation"
-    - "Terraform · CI/CD"
+    - "Airflow Orchestration"
+    - "Data Quality & Reconciliation"
+    - "Infrastructure & CI/CD"
+    - "AI Agents & Automation"
 
 # Logos shown in a strip under the hero. Names must exist in `icons:` below.
 hero_stack: ["Python", "SQL", "PySpark", "Hadoop", "BigQuery", "Dataform", "Databricks", "Snowflake", "Airflow", "Google Cloud", "AWS", "Azure", "Terraform", "GitHub Actions"]
@@ -48,23 +50,28 @@ hero_stack: ["Python", "SQL", "PySpark", "Hadoop", "BigQuery", "Dataform", "Data
 summary:
   paragraphs:
     - >-
-      Data Engineer with nearly 5 years across Yahoo, Sabre, Sriven Info and
-      Tata Consultancy Services. I design batch and event-driven pipelines,
-      model warehouses, migrate legacy Hadoop workloads to the cloud and move
-      data reliably across GCP, AWS and Azure, with the data quality checks,
-      orchestration, CI/CD and on-call ownership that keep them trustworthy in
-      production. Master's in Computing and Data Science, with published IEEE
-      research.
-  # Headline figures — every one comes from the resume. Keep them verifiable.
-  highlights:
-    - value: "40+"
-      label: "Hadoop pipelines rebuilt in the cloud"
-    - value: "140–180M"
-      label: "rows per day from one migrated pipeline"
+      Data Engineer with nearly 5 years of experience across e-commerce, search
+      analytics, aviation and healthcare. I design and build end-to-end ETL/ELT
+      pipelines, model warehouses, and migrate and modernize data platforms
+      across GCP, AWS and Azure, with the data quality checks, orchestration,
+      CI/CD and on-call ownership that keep them trustworthy in production. I
+      hold a Master's degree in Computing and Data Science, with research
+      published by IEEE.
+  # Headline figures. Keep them verifiable. `note` is an optional second line.
+  highlights:          # shown two per row
+    - value: "70+"
+      label: "data pipelines built & modernized"
+      note: "Including 40+ Hadoop pipelines rebuilt in the cloud"
     - value: "30%"
       label: "faster PySpark ETL execution"
+    - value: "140–180M"
+      label: "rows per day from one migrated pipeline"
+    - value: "500 GB"
+      label: "daily input processed by that same pipeline"
     - value: "99.9%"
       label: "data accuracy across warehouse layers"
+    - value: "40%"
+      label: "reduction in manual work through automation"
 
 # ---------------------------------------------------------------------
 # EXPERIENCE — newest first. `type` (Employer / Contract) is for your own
@@ -88,7 +95,7 @@ experience:
           - "Build and operate product data ingestion pipelines on GCP that turn 100+ US and Canadian store sources into one variant-level dataset, published to downstream consumers through Pub/Sub."
           - "Extract, normalize and validate price, stock, GTIN and attributes from semi-structured page data and source APIs, loading them into AlloyDB (PostgreSQL) with schema migrations shipped through GitHub Actions."
           - "Own data quality in production: fixture-backed regression tests, price, stock and variant accuracy checks, and fixes for silent errors such as discontinued products and redirects."
-          - "Expanded catalog coverage with configuration-driven onboarding for platform-based stores such as Shopify and regional parity for 16 Canadian storefronts."
+          - "Expanded catalog coverage to 80 more stores through configuration-driven onboarding for platform-based stores such as Shopify, including regional parity for Canadian storefronts."
       - role: "Data Engineer (SDE II)"
         start: "Aug 2025"
         end: "Sep 2026"
